@@ -18,8 +18,8 @@
 
   const openInstallHelp = () => {
     installCopy.innerHTML = isIOS
-      ? 'פתחו את תפריט השיתוף בדפדפן ובחרו <strong>“הוסף למסך הבית”</strong> כדי להציב את מנוע רצף ליד כל האפליקציות שלכם.'
-      : 'פתחו את תפריט הדפדפן ובחרו <strong>“הוסף למסך הבית”</strong> או <strong>“התקן אפליקציה”</strong> כדי להציב את מנוע רצף ליד כל האפליקציות שלכם.';
+      ? 'Open the share menu and choose <strong>“Add to Home Screen”</strong> to place retzef engine beside your apps.'
+      : 'Open your browser menu and choose <strong>“Add to Home Screen”</strong> or <strong>“Install app”</strong> to place retzef engine beside your apps.';
     installModal.hidden = false;
   };
 
@@ -37,12 +37,12 @@
     deferredPrompt.prompt();
     const { outcome } = await deferredPrompt.userChoice;
     deferredPrompt = null;
-    if (outcome === 'accepted') showToast('מנוע רצף נוסף למסך הבית. ממשיכים מכאן.');
+    if (outcome === 'accepted') showToast('retzef engine was added to your home screen. Keep going.');
   }));
 
   window.addEventListener('appinstalled', () => {
     deferredPrompt = null;
-    showToast('ההתקנה הושלמה — הרצף שלכם מוכן.');
+    showToast('Installation complete — your rhythm is ready.');
   });
 
   document.querySelectorAll('[data-close-modal]').forEach((button) => {
@@ -64,10 +64,10 @@
       const progress = Math.min(100, 72 + Math.round(days / 3));
       card.dataset.days = String(days);
       button.classList.add('checked');
-      button.textContent = 'סומן להיום ✓';
-      card.querySelector('.streak-details span').textContent = `${days} ימים ברצף · היעד השבועי ${progress}%`;
+      button.textContent = 'Checked in ✓';
+      card.querySelector('.streak-details span').textContent = `${days} day streak · weekly goal ${progress}%`;
       card.querySelector('.streak-progress span').style.width = `${progress}%`;
-      showToast('יפה. עוד יום אחד נכנס לרצף.');
+      showToast('Nice. One more day added to the rhythm.');
     });
   });
 
@@ -77,26 +77,26 @@
     const value = input.value.trim();
     if (!value) {
       input.focus();
-      showToast('כתבו צעד קטן כדי לפתוח רצף.');
+      showToast('Write a small step to start a rhythm.');
       return;
     }
     const card = document.createElement('article');
     card.className = 'streak-card';
     card.dataset.days = '0';
-    card.innerHTML = `<div class="streak-icon mint-icon">${value.charAt(0)}</div><div class="streak-details"><h4></h4><span>0 ימים ברצף · מתחילים היום</span></div><button class="check-button" type="button" data-check>סימנתי היום</button><div class="streak-progress"><span style="width:4%"></span></div>`;
+    card.innerHTML = `<div class="streak-icon mint-icon">${value.charAt(0)}</div><div class="streak-details"><h4></h4><span>0 day streak · starting today</span></div><button class="check-button" type="button" data-check>Checked in today</button><div class="streak-progress"><span style="width:4%"></span></div>`;
     card.querySelector('h4').textContent = value;
     card.querySelector('[data-check]').addEventListener('click', function () {
       if (this.classList.contains('checked')) return;
       card.dataset.days = '1';
       this.classList.add('checked');
-      this.textContent = 'סומן להיום ✓';
-      card.querySelector('.streak-details span').textContent = '1 ימים ברצף · היעד השבועי 14%';
+      this.textContent = 'Checked in ✓';
+      card.querySelector('.streak-details span').textContent = '1 day streak · weekly goal 14%';
       card.querySelector('.streak-progress span').style.width = '14%';
-      showToast('הצעד הראשון מסומן. זה מתחיל כאן.');
+      showToast('First step checked in. This starts here.');
     });
     document.querySelector('#streak-list').appendChild(card);
     input.value = '';
-    showToast('הרצף נוסף ללוח שלכם.');
+    showToast('The rhythm was added to your board.');
   });
 
   if ('serviceWorker' in navigator) {

@@ -1,5 +1,5 @@
-const CACHE_NAME = 'retzef-engine-v4';
-const APP_SHELL = ['/', '/index.html', '/styles.css', '/app.js', '/studio.html', '/studio.css', '/studio.js', '/model-catalog.json', '/manifest.webmanifest', '/icons/icon-192.svg', '/icons/icon-512.svg'];
+const CACHE_NAME = 'retzef-engine-v5';
+const APP_SHELL = ['/', '/index.html', '/styles.css', '/app.js', '/studio.html', '/studio.css', '/studio.js', '/model-catalog.json', '/manifest.webmanifest', '/icons/retzef-engine-logo-192.png', '/icons/retzef-engine-logo-512.png', '/assets/retzef-engine-logo-en.png'];
 
 self.addEventListener('install', (event) => {
   event.waitUntil(caches.open(CACHE_NAME).then((cache) => cache.addAll(APP_SHELL)).then(() => self.skipWaiting()));
