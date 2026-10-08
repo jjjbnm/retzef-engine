@@ -8,6 +8,10 @@
 - [x] קיימים מצבי Perspective, Top ו‑Mobile, ומצב Play/Stop אינטראקטיבי.
 - [x] קיים AI Builder עם בחירת מודל, effort ופרומפט ליצירת שינוי בסצנה.
 - [x] רשימת המודלים מוצגת רק מתוך קטלוג Manus החי המאומת, בלי להציג שמות שאינם זמינים בפועל.
+- [x] Script Workspace נפתח מתוך ה‑Studio וכולל Script, LocalScript, ModuleScript, ServerScript ו‑ClientScript.
+- [x] Script Workspace כולל רשימת קבצים, עורך קוד עם מספרי שורות, Console/Problems/Output, Run ו‑Save.
+- [x] בורר השפות כולל HTML, CSS, JavaScript, Python, TypeScript, Node.js, Java, C, C++, C#, Rust, PHP, Ruby, Swift, Kotlin, Go, Dart, Lua, GDScript, SQL, Assembly, npm, API ו‑Luau.
+- [x] בחירת שפה מחליפה קוד דוגמה ומעדכנת את שם השפה והקובץ בעורך.
 - [x] קוד המקור נשמר ב‑GitHub והפרויקט מחובר ל‑Vercel.
 
-> הערה: בגרסה זו ה‑viewport, הנכסים וה‑AI Builder הם MVP אינטראקטיבי בצד לקוח. השלב הבא הוא חיבור server-side ל‑invokeLLM, שמירה, drag-and-drop, יצירת מודלים אמיתיים ו‑export.
+> הערה: בגרסה זו ה‑viewport, הנכסים, Script Workspace וה‑AI Builder הם MVP אינטראקטיבי בצד לקוח. השלב הבא הוא חיבור server-side, syntax highlighting, שמירת פרויקטים, sandbox בטוח להרצת קוד ו‑export.

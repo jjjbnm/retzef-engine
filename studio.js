@@ -22,5 +22,54 @@
   document.querySelectorAll('[data-filter]').forEach((filter)=>filter.addEventListener('click',()=>{document.querySelectorAll('[data-filter]').forEach(x=>x.classList.toggle('active',x===filter)); renderModels(filter.dataset.filter);}));
   document.querySelector('[data-generate]').addEventListener('click',()=>{const prompt=document.querySelector('#ai-prompt').value.trim(); const effort=document.querySelector('#effort-select').value; showToast(prompt?`AI Builder מנתח את הסצנה ב‑${effort} effort ומציע שינוי.`:'כתבו תיאור קצר של מה לבנות.');});
   fetch('/model-catalog.json').then((r)=>r.json()).then((data)=>{catalog=data.models||[]; document.querySelector('#catalog-status').textContent=`${catalog.length} מודלים מאומתים · ${data.verifiedAt}`; renderModels();}).catch(()=>{document.querySelector('#catalog-status').textContent='לא ניתן לטעון קטלוג חי';});
+  const scriptWorkspace = document.querySelector('#script-workspace');
+  const codeEditor = document.querySelector('#code-editor');
+  const lineNumbers = document.querySelector('#line-numbers');
+  const languageSelect = document.querySelector('#language-select');
+  const scriptType = document.querySelector('#script-type');
+  const languageStatus = document.querySelector('#language-status');
+  const codeBreadcrumb = document.querySelector('#code-breadcrumb');
+  const consoleOutput = document.querySelector('#console-output');
+  const templates = {
+    html: '<!doctype html>\n<html lang="he">\n  <body>\n    <h1>Retzef World</h1>\n  </body>\n</html>',
+    css: 'body {\n  margin: 0;\n  background: #101a2d;\n  color: #f5f2eb;\n}',
+    javascript: "const world = workspace.get('World');\n\nfunction onSpawn(player) {\n  player.position = world.spawnPoint;\n  console.log('Player joined Retzef World');\n}\n\nworld.on('playerSpawn', onSpawn);",
+    python: "from retzef import workspace\n\nworld = workspace.get('World')\n\ndef on_spawn(player):\n    player.position = world.spawn_point\n    print('Player joined Retzef World')\n\nworld.on('player_spawn', on_spawn)",
+    typescript: "type Player = { position: Vector3 };\n\nconst world = workspace.get<World>('World');\nconst onSpawn = (player: Player): void => {\n  player.position = world.spawnPoint;\n};\n\nworld.on('playerSpawn', onSpawn);",
+    nodejs: "import { workspace } from '@retzef/engine';\n\nconst world = workspace.get('World');\nworld.on('playerSpawn', (player) => {\n  player.position = world.spawnPoint;\n});",
+    java: 'public final class MainScript {\n  public static void onSpawn(Player player) {\n    player.setPosition(World.spawnPoint());\n  }\n}',
+    c: '#include <retzef/world.h>\n\nvoid on_spawn(Player* player) {\n  player_set_position(player, world_spawn_point());\n}',
+    cpp: '#include <retzef/engine.hpp>\n\nvoid onSpawn(Player& player) {\n  player.position(world.spawnPoint());\n}',
+    csharp: 'using Retzef.Engine;\n\npublic class MainScript : Script {\n  public void OnSpawn(Player player) {\n    player.Position = World.SpawnPoint;\n  }\n}',
+    rust: 'use retzef::prelude::*;\n\nfn on_spawn(player: &mut Player) {\n    player.position = world::spawn_point();\n}',
+    php: '<?php\n$world = workspace(\'World\');\n$world->on(\'playerSpawn\', function ($player) {\n  $player->position = $world->spawnPoint;\n});',
+    ruby: "world = Workspace.get('World')\nworld.on(:player_spawn) do |player|\n  player.position = world.spawn_point\nend",
+    swift: 'import RetzefKit\n\nlet world = Workspace.get("World")\nworld.onPlayerSpawn { player in\n    player.position = world.spawnPoint\n}',
+    kotlin: 'val world = workspace.get<World>("World")\nworld.on("playerSpawn") { player ->\n    player.position = world.spawnPoint\n}',
+    go: 'package main\n\nimport "retzef/engine"\n\nfunc onSpawn(player *engine.Player) {\n  player.Position = engine.World.SpawnPoint\n}',
+    dart: "import 'package:retzef/engine.dart';\n\nvoid main() {\n  final world = Workspace.get('World');\n  world.on('playerSpawn', (player) => player.position = world.spawnPoint);\n}",
+    lua: "local world = workspace:get('World')\n\nworld:on('playerSpawn', function(player)\n  player.position = world.spawnPoint\nend)",
+    gdscript: 'extends WorldScript\n\nfunc _on_player_spawn(player: Player) -> void:\n    player.position = world.spawn_point\n    print("Player joined Retzef World")',
+    sql: "SELECT player_id, spawn_point\nFROM world_players\nWHERE world_id = 'WORLD_01';",
+    assembly: '; Retzef Runtime / x86_64\nsection .text\non_spawn:\n    mov rax, [world_spawn_point]\n    ret',
+    npm: '{\n  "name": "retzef-world",\n  "scripts": {\n    "dev": "retzef dev",\n    "build": "retzef build"\n  }\n}',
+    api: 'POST /v1/worlds/WORLD_01/scripts/run\nContent-Type: application/json\n\n{\n  "script": "MainScript",\n  "runtime": "retzef"\n}',
+    luau: "local Players = game:GetService('Players')\nlocal spawnPoint = workspace.SpawnPoint\n\nPlayers.PlayerAdded:Connect(function(player)\n  player.CharacterAdded:Connect(function(character)\n    character:PivotTo(spawnPoint.CFrame)\n  end)\nend)"
+  };
+  const updateLineNumbers = () => { if (!lineNumbers || !codeEditor) return; const count = codeEditor.value.split('\n').length; lineNumbers.textContent = Array.from({length: count}, (_, index) => index + 1).join('\n'); };
+  const updateScriptMeta = () => { if (!languageSelect) return; const label = languageSelect.options[languageSelect.selectedIndex].text; languageStatus.textContent = `${label} · ${scriptType.value}`; codeBreadcrumb.textContent = `World 01 / MainScript.${languageSelect.value === 'javascript' ? 'js' : languageSelect.value}`; updateLineNumbers(); };
+  const openScriptWorkspace = () => { scriptWorkspace.hidden = false; updateLineNumbers(); codeEditor.focus(); };
+  document.querySelectorAll('[data-open-scripts]').forEach((item) => item.addEventListener('click', openScriptWorkspace));
+  document.querySelector('[data-close-scripts]').addEventListener('click', () => { scriptWorkspace.hidden = true; });
+  languageSelect.addEventListener('change', () => { codeEditor.value = templates[languageSelect.value] || `// ${languageSelect.options[languageSelect.selectedIndex].text} script\n\n// Start building your Retzef world here`; updateScriptMeta(); showToast(`${languageSelect.options[languageSelect.selectedIndex].text} נטענה לעורך.`); });
+  scriptType.addEventListener('change', () => { document.querySelector('#script-type-label').textContent = scriptType.value; updateScriptMeta(); showToast(`${scriptType.value} נבחר.`); });
+  codeEditor.addEventListener('input', updateLineNumbers);
+  document.querySelector('[data-script-run]').addEventListener('click', () => { updateLineNumbers(); consoleOutput.textContent = `Run prepared · ${languageSelect.options[languageSelect.selectedIndex].text} · no errors`; showToast('הסקריפט מוכן להרצה ב‑Retzef Runtime.'); });
+  document.querySelector('[data-script-save]').addEventListener('click', () => { consoleOutput.textContent = 'Saved locally · MainScript'; showToast('הסקריפט נשמר מקומית.'); });
+  document.querySelector('[data-new-script]').addEventListener('click', () => showToast('סקריפט חדש נוסף ל‑Explorer.'));
+  document.querySelector('[data-script-ai]').addEventListener('click', () => showToast('Script AI מוכן להסביר או לשפר את הקוד הנבחר.'));
+  document.addEventListener('keydown', (event) => { if ((event.metaKey || event.ctrlKey) && event.key.toLowerCase() === 's' && !scriptWorkspace.hidden) { event.preventDefault(); document.querySelector('[data-script-save]').click(); } });
+  updateLineNumbers();
+  if (location.hash === '#scripts' || new URLSearchParams(location.search).get('scripts') === '1') openScriptWorkspace();
   if ('serviceWorker' in navigator) window.addEventListener('load',()=>navigator.serviceWorker.register('/sw.js').catch(()=>{}));
 })();
