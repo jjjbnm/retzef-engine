@@ -21,11 +21,11 @@
 - `index.html`: עמוד RTL סמנטי, SEO, אזור פתיחה, יתרונות, לוח הדגמה, FAQ ו‑footer.
 - `styles.css`: מערכת עיצוב responsive ללא תלות בספריית UI.
 - `app.js`: התקנת PWA באמצעות `beforeinstallprompt`, fallback להנחיות, demo של הוספת רצף, toast, ניווט ו‑FAQ.
-- `manifest.webmanifest` + `sw.js` + `public/icons/*`: מעטפת PWA בבעלות האפליקציה, cache-first לנכסים ו‑offline fallback.
+- `manifest.webmanifest` + `sw.js` + `/icons/*`: מעטפת PWA בבעלות האפליקציה, cache-first לנכסים ו‑offline fallback.
 - `manus-routes.json`: מסלול `/` היחיד.
 - `app.config.ts`: לוגו פרויקט סטטי לצורכי WebDev.
 
 ## פרויקט ומסירה
-- קוד המקור יישמר ב‑GitHub במאגר חדש ונפרד כדי לא לשנות את מוצרי רצף הקיימים.
+- קוד המקור יישמר ב‑GitHub במאגר חדש ונפרד כדי לא לשנות מוצרי רצף קיימים.
 - הפריסה תוגדר ב‑Vercel באמצעות חיבור Git למאגר וה‑production branch.
 - האתר סטטי ללא server/database בשלב הראשון; אפשר להרחיב בהמשך ללוח אישי ו‑authentication.
