@@ -8,6 +8,8 @@
 - [x] כל מבנה העמוד, הניווט, הטיפוגרפיה והרכיבים פועלים ב‑RTL מלא.
 - [x] העיצוב responsive בגישת mobile-first עבור טלפונים, טאבלטים ומסכים רחבים.
 - [x] קוד המקור מנוהל במאגר GitHub ותהליך הפריסה מחובר ל‑Vercel.
-- [ ] Retzef Studio מציג workspace ויזואלי מאוחד עם מסלולים לאתרים, אפליקציות ומשחקים.
-- [ ] ה‑workspace כולל Explorer, Scenes/Layers, קנבס Desktop/Mobile, Inspector ופעולות Preview/Publish.
-- [ ] המעבר בין שלושת המסלולים משנה את הקשר והתוכן המוצגים בקנבס.
+- [x] Retzef Studio מציג workspace ויזואלי מאוחד עם מסלולים לאתרים, אפליקציות ומשחקים.
+- [x] ה‑workspace כולל Explorer, Scenes/Layers, קנבס Desktop/Mobile, Inspector ופעולות Preview/Publish.
+- [x] המעבר בין שלושת המסלולים משנה את הקשר והתוכן המוצגים בקנבס.
+
+> הערה: בשלב ה‑MVP פעולות Preview/Publish ו‑AI Assist הן הדגמת ממשק מקומית. השלב הבא הוא חיבורן לשמירת פרויקטים, export ופרסום אמיתי מתוך הסטודיו.
