@@ -8,7 +8,8 @@
 - [x] סביבת ה‑Studio כוללת Explorer עם Scenes ו‑Hierarchy, Toolbox לנכסים ו‑Inspector למאפייני אובייקט.
 - [x] קיימים מצבי Perspective, Top ו‑Mobile, ומצב Play/Stop אינטראקטיבי.
 - [x] קיים AI Builder עם בחירת מודל, effort ופרומפט ליצירת שינוי בסצנה.
-- [x] Manus 1.0 Lite מוצג בצד כברירת המחדל המבוקשת עם סטטוס ברור כשהוא אינו קיים בקטלוג החי.
+- [x] Claude.ai Sonnet 5.5 מוצג בצד כברירת המחדל המבוקשת עם סטטוס ברור כשהוא אינו קיים בקטלוג החי.
+- [x] Haiku 5.5 מופיע כחלופת Claude שניתנת לבחירה מתוך חלונית המודלים.
 - [x] כפתורי Ribbon, כלי Viewport, סצנות, Inspector tabs, History/Settings ו‑Delete מגיבים בפעולות ומשוב למשתמש.
 - [x] רשימת המודלים מוצגת רק מתוך קטלוג Manus החי המאומת, בלי להציג שמות שאינם זמינים בפועל.
 - [x] Script Workspace נפתח מתוך ה‑Studio וכולל Script, LocalScript, ModuleScript, ServerScript ו‑ClientScript.
