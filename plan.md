@@ -15,7 +15,10 @@ Retzef Engine הוא סטודיו Web ויזואלי בסגנון Roblox Studio,
 השפות המוצגות בממשק הן: HTML, CSS, JavaScript, Python, TypeScript, Node.js, Java, C, C++, C#, Rust, PHP, Ruby, Swift, Kotlin, Go, Dart, Lua, GDScript, SQL, Assembly, npm, API ו‑Luau.
 
 ### קטלוג מודלים
-הקובץ `model-catalog.json` נוצר מהקטלוג החי של Manus בתאריך 2026-10-08. הוא מציג רק מודלים מאומתים: `gpt-5-nano`, `gpt-5-mini`, `gpt-5`, `gpt-5.5`, `gemini-3-flash-preview`, `gemini-3.1-pro-preview`. שמות שהמשתמש הציע אך לא הוחזרו בקטלוג החי אינם מוצגים כזמינים.
+הקובץ `model-catalog.json` נוצר מהקטלוג החי של Manus בתאריך 2026-10-08. הוא מציג רק מודלים מאומתים: `gpt-5-nano`, `gpt-5-mini`, `gpt-5`, `gpt-5.5`, `gemini-3-flash-preview`, `gemini-3.1-pro-preview`. שמות שהמשתמש הציע אך לא הוחזרו בקטלוג החי אינם מוצגים כזמינים. `Manus 1.0 Lite` מוצג ב‑AI Builder כברירת המחדל המבוקשת עם סטטוס Pending catalog, עד שהמודל יופיע בפועל בקטלוג.
+
+### פעולות ממשק
+כפתורי Ribbon מפעילים בחירת כלי, Script פותח את Script Workspace, Part/Asset מכוונים ל‑Toolbox, כפתורי Viewport מחליפים כלי עריכה, סצנות ניתנות לבחירה, Inspector tabs מציגים את הבחירה, History/Settings נותנים משוב, ו‑Delete מסתיר/משחזר את האובייקט הנבחר.
 
 ## מבנה קבצים
 - `index.html`, `styles.css`, `app.js`: אתר הנחיתה בעברית, התקנת PWA והדגמת רצפים.

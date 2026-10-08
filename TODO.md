@@ -8,6 +8,8 @@
 - [x] סביבת ה‑Studio כוללת Explorer עם Scenes ו‑Hierarchy, Toolbox לנכסים ו‑Inspector למאפייני אובייקט.
 - [x] קיימים מצבי Perspective, Top ו‑Mobile, ומצב Play/Stop אינטראקטיבי.
 - [x] קיים AI Builder עם בחירת מודל, effort ופרומפט ליצירת שינוי בסצנה.
+- [x] Manus 1.0 Lite מוצג בצד כברירת המחדל המבוקשת עם סטטוס ברור כשהוא אינו קיים בקטלוג החי.
+- [x] כפתורי Ribbon, כלי Viewport, סצנות, Inspector tabs, History/Settings ו‑Delete מגיבים בפעולות ומשוב למשתמש.
 - [x] רשימת המודלים מוצגת רק מתוך קטלוג Manus החי המאומת, בלי להציג שמות שאינם זמינים בפועל.
 - [x] Script Workspace נפתח מתוך ה‑Studio וכולל Script, LocalScript, ModuleScript, ServerScript ו‑ClientScript.
 - [x] Script Workspace כולל רשימת קבצים, עורך קוד עם מספרי שורות, Console/Problems/Output, Run ו‑Save.
