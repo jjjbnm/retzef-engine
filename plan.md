@@ -6,6 +6,9 @@ Retzef Engine הוא סטודיו Web ויזואלי בסגנון Roblox Studio,
 ## שלב v0.3 שהועבר
 הסטודיו כולל viewport תלת־ממדי מדומה עם world grid, island, platform, palm tree ו‑spawn point; Explorer שמציג Scenes, Hierarchy ו‑Scripts; Toolbox עם נכסי Cube/Sphere/Nature/UI; בחירת Perspective/Top/Mobile; Inspector ל‑Transform/Appearance; מצב Play; ומסך AI Builder.
 
+### Roblox Studio organization layer
+הפריסה מאורגנת כמו Roblox Studio: סרגל עליון עם Games/Websites/Apps, Ribbon עם Home/Model/Test/View/Plugins וכלי Select/Move/Scale/Rotate/Part/Script/Asset, project strip נפרד, Explorer קבוע משמאל, viewport מרכזי, Inspector ו‑AI Builder מימין, status bar בתחתית ו‑Script Workspace שנפתח כשכבה מסודרת מעל הקנבס. הגבולות, הכיווניות והחלוקה נשמרים גם במסכים קטנים, שבהם הפאנלים הצדדיים מוסתרים וה‑viewport נשאר במרכז.
+
 ### Script Workspace
 מערכת הסקריפטים נפתחת מתוך ה‑Explorer או מכפתור Scripts בכותרת, ומדמה סביבת עבודה כמו Roblox Studio: Script, LocalScript, ModuleScript, ServerScript ו‑ClientScript; רשימת קבצים; עורך עם מספרי שורות; Console/Problems/Output; Run/Save; ו‑Script AI. בחירת שפה מחליפה את קוד הדוגמה והמטא־דאטה של הקובץ.
 

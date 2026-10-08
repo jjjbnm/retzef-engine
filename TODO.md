@@ -3,6 +3,7 @@
 - [x] אתר בעברית בשם מנוע רצף מציג באופן ברור מהו Retzef Engine, למי הוא מיועד ומה הערך המרכזי שלו.
 - [x] כפתור התקנת PWA פועל עם fallback מתאים והמעטפת כוללת manifest, אייקונים ו‑service worker.
 - [x] Retzef Studio מציג workspace מאוחד לאתרים, אפליקציות ומשחקים.
+- [x] Retzef Studio מסודר כמו Roblox Studio עם Ribbon של Home/Model/Test/View/Plugins, Explorer משמאל, Viewport במרכז, Inspector מימין ו‑status bar בתחתית.
 - [x] סביבת ה‑Studio כוללת viewport תלת־ממדי מדומה בסגנון Roblox Studio עם grid, island, platform, palm tree ו‑spawn point.
 - [x] סביבת ה‑Studio כוללת Explorer עם Scenes ו‑Hierarchy, Toolbox לנכסים ו‑Inspector למאפייני אובייקט.
 - [x] קיימים מצבי Perspective, Top ו‑Mobile, ומצב Play/Stop אינטראקטיבי.
