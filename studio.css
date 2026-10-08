@@ -39,3 +39,5 @@ html[dir="ltr"] .left-panel,html[dir="ltr"] .right-panel,html[dir="ltr"] .script
 @media(max-width:760px){.studio-shell{grid-template-rows:auto auto auto 1fr 30px}.studio-ribbon{overflow:auto;padding:0 8px;gap:8px}.ribbon-tools{display:none}.ribbon-status{margin-left:auto}.editor-layout{display:block}.script-workspace{inset:145px 0 30px}}
 
 .is-hidden{display:none!important}.requested-model{border-style:dashed;border-color:#806a43!important;background:#211e1b!important}.requested-model .provider-badge{color:#f4c95d;border-color:#806a43}.requested-model .model-tier{color:#f4c95d}
+
+.viewport.grid-hidden .world-grid{opacity:0}.right-panel.compact .inspector-scroll{opacity:.58;filter:saturate(.6)}.accent-button.published{background:#4fd1a5;color:#07131b}
