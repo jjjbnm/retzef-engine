@@ -1,38 +1,26 @@
 (() => {
   const toast = document.querySelector('#studio-toast');
+  const drawer = document.querySelector('#model-drawer');
+  const modelList = document.querySelector('#model-list');
   let toastTimer;
-  const showToast = (message) => { toast.textContent = message; toast.classList.add('show'); clearTimeout(toastTimer); toastTimer = setTimeout(() => toast.classList.remove('show'), 2400); };
-  const modes = {
-    web: { title: 'אתר חדש', scene: 'דף הבית', headline: 'לא צריך<br><em>מוטיבציה.</em><br>צריך רצף.', tag: 'RETZEF / 01', layer: 'Hero / פתיחה' },
-    app: { title: 'אפליקציה חדשה', scene: 'מסך Dashboard', headline: 'הכל במקום<br><em>אחד.</em>', tag: 'APP FLOW / 01', layer: 'Dashboard / פתיחה' },
-    game: { title: 'משחק חדש', scene: 'Level 01', headline: 'בונים עולם<br><em>לשחק בו.</em>', tag: 'GAME WORLD / 01', layer: 'World / פתיחה' }
-  };
-  document.querySelectorAll('[data-mode]').forEach((tab) => tab.addEventListener('click', () => {
-    document.querySelectorAll('[data-mode]').forEach((item) => item.classList.toggle('active', item === tab));
-    const mode = modes[tab.dataset.mode];
-    document.querySelector('#project-title').innerHTML = `${mode.title} <span>·</span> ${mode.scene}`;
-    document.querySelector('#scene-name').textContent = mode.scene;
-    document.querySelector('#canvas-tag').textContent = mode.tag;
-    document.querySelector('#canvas-headline').innerHTML = mode.headline;
-    document.querySelector('#object-title').textContent = mode.layer;
-    document.querySelector('#selection-status').textContent = `נבחר: ${mode.layer}`;
-    showToast(`נפתח מסלול ${tab.textContent} — הכל מוכן לבנייה.`);
-  }));
-  document.querySelectorAll('[data-device]').forEach((device) => device.addEventListener('click', () => {
-    document.querySelectorAll('[data-device]').forEach((item) => item.classList.toggle('active', item === device));
-    document.querySelector('#design-canvas').classList.toggle('mobile', device.dataset.device === 'mobile');
-    showToast(device.dataset.device === 'mobile' ? 'תצוגת Mobile הופעלה.' : 'תצוגת Desktop הופעלה.');
-  }));
-  document.querySelectorAll('[data-layer]').forEach((layer) => layer.addEventListener('click', () => {
-    document.querySelectorAll('[data-layer]').forEach((item) => item.classList.toggle('selected', item === layer));
-    document.querySelector('#object-title').textContent = layer.textContent.trim();
-    document.querySelector('#selection-status').textContent = `נבחר: ${layer.textContent.trim()}`;
-  }));
-  document.querySelector('[data-add]').addEventListener('click', () => showToast('חלונית הרכיבים תיפתח כאן — הוסיפו טקסט, כפתור או מדיה.'));
-  document.querySelector('[data-template]').addEventListener('click', () => showToast('בחירת תבנית חדשה זמינה בגרסת ה‑MVP הבאה.'));
-  document.querySelector('[data-ai]').addEventListener('click', () => showToast('Retzef AI מציע: קצרו את הכותרת ושמרו פעולה אחת ברורה.'));
-  document.querySelector('[data-run]').addEventListener('click', () => showToast('Preview רץ — הקנבס מוכן להצגה.'));
-  document.querySelector('[data-publish]').addEventListener('click', () => showToast('הפרויקט מוכן לפרסום. החיבור ל‑Vercel יופעל בגרסה הבאה.'));
+  let catalog = [];
+  const showToast = (message) => { toast.textContent = message; toast.classList.add('show'); clearTimeout(toastTimer); toastTimer = setTimeout(() => toast.classList.remove('show'), 2600); };
+  const modes = { game:{title:'World 01',scene:'Starter Island',tag:'GAME WORLD / 01'}, web:{title:'אתר חדש',scene:'דף הבית',tag:'RETZEF WEB / 01'}, app:{title:'אפליקציה חדשה',scene:'Dashboard',tag:'APP FLOW / 01'} };
+  document.querySelectorAll('[data-mode]').forEach((tab) => tab.addEventListener('click', () => { document.querySelectorAll('[data-mode]').forEach((x) => x.classList.toggle('active', x===tab)); const m=modes[tab.dataset.mode]; document.querySelector('#project-title').innerHTML=`${m.title} <span>·</span> ${m.scene}`; document.querySelector('#scene-name').textContent=m.scene; showToast(`מסלול ${tab.textContent} נטען לקנבס.`); }));
+  document.querySelectorAll('[data-device]').forEach((device) => device.addEventListener('click', () => { document.querySelectorAll('[data-device]').forEach((x) => x.classList.toggle('active', x===device)); document.querySelector('#viewport').dataset.view=device.dataset.device; showToast(`${device.textContent} view הופעל.`); }));
+  document.querySelectorAll('[data-layer]').forEach((layer) => layer.addEventListener('click', () => { document.querySelectorAll('[data-layer]').forEach((x) => x.classList.toggle('selected',x===layer)); const name=layer.textContent.trim().replace('⌄',''); document.querySelector('#object-title').textContent=name; document.querySelector('#selection-status').textContent=`נבחר: ${name}`; showToast(`${name} נבחר ב‑Hierarchy.`); }));
+  document.querySelectorAll('[data-asset]').forEach((asset) => asset.addEventListener('click', () => showToast(`${asset.dataset.asset} נוסף לסצנה — גררו אותו לקנבס כדי למקם.`)));
+  document.querySelector('[data-add]').addEventListener('click', () => showToast('אובייקט חדש מוכן להוספה ל‑World.'));
+  document.querySelector('[data-template]').addEventListener('click', () => showToast('ספריית התבניות תיפתח בגרסה הבאה.'));
+  document.querySelector('[data-play]').addEventListener('click', (event) => { const active=event.currentTarget.classList.toggle('playing'); event.currentTarget.textContent=active?'■ Stop':'▶ Play'; showToast(active?'Play mode הופעל — העולם רץ.':'Play mode נעצר.'); });
+  document.querySelector('[data-publish]').addEventListener('click', () => showToast('הפרויקט מוכן לפרסום. Publish מתוך הסטודיו יתחבר ל‑Vercel בשלב הבא.'));
+  const renderModels = (filter='all') => { modelList.innerHTML=''; catalog.filter(m=>filter==='all'||m.provider===filter).forEach((model) => { const card=document.createElement('button'); card.className='model-card'; card.dataset.model=model.id; card.innerHTML=`<div class="model-card-top"><span class="ai-spark">✦</span><div><strong>${model.displayName}</strong><small>${model.id}</small></div><span class="provider-badge">${model.provider}</span></div><span class="model-tier">${model.tier}</span><p>${model.description}</p>`; card.addEventListener('click',()=>{ document.querySelector('#active-model-name').textContent=model.displayName; document.querySelector('#active-model-id').textContent=model.id; drawer.hidden=true; showToast(`${model.displayName} נבחר עבור AI Builder.`); }); modelList.appendChild(card); }); };
+  const openModels = () => { drawer.hidden=false; if(catalog.length) renderModels(); };
+  document.querySelector('[data-open-models]').addEventListener('click', openModels);
+  document.querySelector('[data-close-models]').addEventListener('click',()=>{drawer.hidden=true;});
+  drawer.addEventListener('click',(e)=>{if(e.target===drawer) drawer.hidden=true;});
+  document.querySelectorAll('[data-filter]').forEach((filter)=>filter.addEventListener('click',()=>{document.querySelectorAll('[data-filter]').forEach(x=>x.classList.toggle('active',x===filter)); renderModels(filter.dataset.filter);}));
+  document.querySelector('[data-generate]').addEventListener('click',()=>{const prompt=document.querySelector('#ai-prompt').value.trim(); const effort=document.querySelector('#effort-select').value; showToast(prompt?`AI Builder מנתח את הסצנה ב‑${effort} effort ומציע שינוי.`:'כתבו תיאור קצר של מה לבנות.');});
+  fetch('/model-catalog.json').then((r)=>r.json()).then((data)=>{catalog=data.models||[]; document.querySelector('#catalog-status').textContent=`${catalog.length} מודלים מאומתים · ${data.verifiedAt}`; renderModels();}).catch(()=>{document.querySelector('#catalog-status').textContent='לא ניתן לטעון קטלוג חי';});
+  if ('serviceWorker' in navigator) window.addEventListener('load',()=>navigator.serviceWorker.register('/sw.js').catch(()=>{}));
 })();
-
-  if ('serviceWorker' in navigator) window.addEventListener('load', () => navigator.serviceWorker.register('/sw.js').catch(() => {}));

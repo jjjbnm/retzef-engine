@@ -1,0 +1,13 @@
+{
+  "verifiedAt": "2026-10-08",
+  "source": "Manus built-in model catalog",
+  "note": "Only models returned by the live Manus catalog are shown as available.",
+  "models": [
+    {"id":"gpt-5-nano","provider":"OpenAI","displayName":"GPT-5 nano","family":"GPT-5","tier":"מהיר וזול","description":"לבניית סקיצות, תיוגים ופעולות AI יומיומיות.","effort":["minimal","low","medium","high"],"vision":true},
+    {"id":"gpt-5-mini","provider":"OpenAI","displayName":"GPT-5 mini","family":"GPT-5","tier":"ברירת מחדל","description":"מודל מאוזן ליצירת רכיבים, קוד ופעולות סטודיו.","effort":["minimal","low","medium","high"],"vision":true},
+    {"id":"gpt-5","provider":"OpenAI","displayName":"GPT-5","family":"GPT-5","tier":"Reasoning","description":"לבניית מערכות מורכבות, קוד והחלטות ארכיטקטורה.","effort":["minimal","low","medium","high"],"vision":true},
+    {"id":"gpt-5.5","provider":"OpenAI","displayName":"GPT-5.5","family":"GPT-5","tier":"פרימיום","description":"למשימות היצירה והחשיבה הקשות ביותר.","effort":["minimal","low","medium","high"],"vision":true},
+    {"id":"gemini-3-flash-preview","provider":"Google","displayName":"Gemini 3 Flash","family":"Gemini 3","tier":"Multimodal","description":"מהיר עם הקשר ארוך ויכולות מולטימודליות.","effort":["low","medium","high"],"vision":true},
+    {"id":"gemini-3.1-pro-preview","provider":"Google","displayName":"Gemini 3.1 Pro","family":"Gemini 3","tier":"Flagship","description":"הסקה מולטימודלית מתקדמת לפרויקטים גדולים.","effort":["low","medium","high"],"vision":true}
+  ]
+}
