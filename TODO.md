@@ -18,5 +18,11 @@
 - [x] בורר השפות כולל HTML, CSS, JavaScript, Python, TypeScript, Node.js, Java, C, C++, C#, Rust, PHP, Ruby, Swift, Kotlin, Go, Dart, Lua, GDScript, SQL, Assembly, npm, API ו‑Luau.
 - [x] בחירת שפה מחליפה קוד דוגמה ומעדכנת את שם השפה והקובץ בעורך.
 - [x] קוד המקור נשמר ב‑GitHub והפרויקט מחובר ל‑Vercel.
+- [x] מסך Account Preview כולל Sign in עם Google, Email ו־Username + Password, מסך Create account, זרימת OTP מדומה, מסך הרשאות ChatGPT וכלי Retzef Engine, וסימון מפורש שהספקים אינם מחוברים.
+- [ ] לחבר ספק Google אמיתי עם OAuth 2.0, PKCE, state, callback ורשימת redirect URIs מאושרת.
+- [ ] לחבר ספק דוא״ל אמיתי לשליחת OTP חד־פעמי עם תוקף מוגבל, hashing, invalidation ו־rate limits.
+- [ ] להוסיף backend ומסד נתונים מאובטח לחשבונות, זהויות ספק, סשנים, הסכמות והרשאות ChatGPT; אין לשמור סיסמאות גלויות.
+- [ ] לממש Authorization Server מלא עבור ChatGPT: קוד חד־פעמי, החלפה באסימון, scope enforcement, PKCE וביטול גישה.
+- [ ] לבצע בדיקות staging וסקירת אבטחה; רק לאחר הצלחה להסיר את סימון Preview ולאפשר פעולות חשבון אמיתיות.
 
 > הערה: בגרסה זו ה‑viewport, הנכסים, Script Workspace וה‑AI Builder הם MVP אינטראקטיבי בצד לקוח. השלב הבא הוא חיבור server-side, syntax highlighting, שמירת פרויקטים, sandbox בטוח להרצת קוד ו‑export.
