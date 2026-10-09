@@ -136,7 +136,7 @@ function toast(msg){const el=$('#toast');el.textContent=msg;el.classList.add('sh
 function hex(c){return new THREE.Color(c)}
 function material(color,emissive=0){return new THREE.MeshStandardMaterial({color,roughness:.56,metalness:.08,emissive:color,emissiveIntensity:emissive})}
 function cube(w,h,d,color,em=0){const m=new THREE.Mesh(new THREE.BoxGeometry(w,h,d),material(color,em));m.castShadow=true;m.receiveShadow=true;return m}
-function clearGroup(group){while(group.children.length){const o=group.children.pop();if(o.geometry)o.geometry.dispose();if(o.material){if(Array.isArray(o.material))o.material.forEach(m=>m.dispose());else o.material.dispose()}}}
+function clearGroup(group){while(group.children.length){const o=group.children[0];group.remove(o);if(o.geometry)o.geometry.dispose();if(o.material){if(Array.isArray(o.material))o.material.forEach(m=>m.dispose());else o.material.dispose()}}}
 function buildPlayer(){
  if(player){scene.remove(player);player.traverse(o=>{if(o.geometry)o.geometry.dispose();if(o.material)o.material.dispose()})}
  player=new THREE.Group();
@@ -170,7 +170,7 @@ function loadWorld(id,dataOverride=null,editor=false){
  const ground=cube(60,.2,60,'#101b31');ground.position.set(0,-.16,0);ground.receiveShadow=true;worldRoot.add(ground);
  solidMeshes.push(ground);
  const blocks=def.blocks||[];
- blocks.forEach(b=>addBlock(b[0],b[1],b[2],b[3],b[4],b[5],b[6]||'#57e4ff','cube',false));
+ blocks.forEach(b=>addBlock(b[0],b[1],b[2],b[3],b[4],b[5],b[6]||'#57e4ff',b[7]||'cube',editor));
  if(!editor){
   (def.coins||[]).forEach(c=>addCoin(c[0],c[1],c[2]));
   if(def.goal)addGoal(def.goal);
