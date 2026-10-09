@@ -31,15 +31,16 @@
     }
   } catch (_) {}
   document.querySelectorAll('.create-card').forEach((card) => {
-    card.addEventListener('click', () => {
-      try {
-        const label = card.querySelector('h3')?.textContent || 'Project';
-        const type = label === 'A website' ? 'Website' : label === 'An app' ? 'App' : 'Game';
-        const list = JSON.parse(localStorage.getItem('retzef.recentProjects') || '[]');
-        list.unshift({name:'Untitled ' + type.toLowerCase(), type, openedAt:new Date().toISOString()});
-        localStorage.setItem('retzef.recentProjects', JSON.stringify(list.slice(0, 8)));
-      } catch (_) {}
+    card.addEventListener('click', (event) => {
+      event.preventDefault();
+      const label = card.querySelector('h3')?.textContent || 'Project';
+      const type = label === 'A website' ? 'website' : label === 'An app' ? 'app' : 'game';
+      window.location.href = '/new-project.html?type=' + encodeURIComponent(type);
     });
+  });
+  document.querySelector('.primary-button')?.addEventListener('click', (event) => {
+    event.preventDefault();
+    window.location.href = '/new-project.html';
   });
   if ('serviceWorker' in navigator) window.addEventListener('load', () => navigator.serviceWorker.register('/sw.js').catch(() => {}));
 })();
