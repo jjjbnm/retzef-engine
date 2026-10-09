@@ -1,0 +1,45 @@
+<!doctype html>
+<html lang="en" dir="ltr">
+<head>
+  <meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#0b101a"><meta name="description" content="Retzef Engine profile and workspace settings.">
+  <link rel="icon" href="/icons/retzef-engine-logo-192.png"><link rel="stylesheet" href="/settings.css">
+  <title>Settings — Retzef Engine</title>
+</head>
+<body>
+  <div class="settings-shell">
+    <aside class="settings-sidebar">
+      <a class="brand" href="/"><img src="/icons/retzef-engine-logo-192.png" alt=""><span><strong>retzef engine</strong><small>WORKSPACE SETTINGS</small></span></a>
+      <a class="back-home" href="/">← Back to Home</a>
+      <p class="nav-label">PERSONAL</p><a class="nav-item active" href="#profile">◉ <span>Profile</span></a><a class="nav-item" href="#preferences">⚙ <span>Preferences</span></a><a class="nav-item" href="#privacy">◇ <span>Privacy & data</span></a>
+      <div class="side-note"><span>✦</span><strong>Your workspace.</strong><p>Personalize your setup. Preferences on this page are stored on this device.</p></div>
+    </aside>
+    <main class="settings-main">
+      <header class="page-header"><div><p class="crumb">WORKSPACE / SETTINGS</p><h1>Settings</h1><p>Make Retzef Engine feel like your own.</p></div><a class="save-top" href="/">Done <span>↗</span></a></header>
+      <section class="settings-section" id="profile">
+        <div class="section-title"><div><span class="section-number">01</span><h2>Profile</h2></div><p>Your display details for this device.</p></div>
+        <div class="settings-card profile-card">
+          <div class="profile-preview"><div class="large-avatar" id="avatar-preview">R</div><div><strong id="profile-preview-name">Your profile</strong><small>Retzef Engine workspace</small></div><span class="local-label"><i></i> Local profile</span></div>
+          <form id="profile-form"><label for="display-name">Display name</label><input id="display-name" name="displayName" maxlength="32" placeholder="What should we call you?" autocomplete="nickname"><p class="field-hint">This name is saved in your browser only. It does not create an online account.</p><button class="save-button" type="submit">Save profile <span>✓</span></button></form>
+          <div class="signin-callout"><span>↗</span><div><strong>Want to sync your account?</strong><p>Sign-in options are shown in preview mode until an authentication provider is connected.</p></div><a href="/auth.html?next=%2Fsettings.html">Open sign in ↗</a></div>
+        </div>
+      </section>
+      <section class="settings-section" id="preferences">
+        <div class="section-title"><div><span class="section-number">02</span><h2>Preferences</h2></div><p>Choose how your workspace looks.</p></div>
+        <div class="settings-card">
+          <div class="setting-row"><div><strong>Appearance</strong><p>Choose the look for Retzef Engine.</p></div><div class="theme-options" role="group" aria-label="Appearance"><button type="button" data-theme="dark" class="theme-option active"><span class="theme-swatch dark-swatch"></span>Dark</button><button type="button" data-theme="light" class="theme-option"><span class="theme-swatch light-swatch"></span>Light</button><button type="button" data-theme="system" class="theme-option"><span class="theme-swatch system-swatch"></span>System</button></div></div>
+          <div class="setting-row"><div><strong>Reduce motion</strong><p>Use fewer animated transitions.</p></div><label class="switch"><input id="reduce-motion" type="checkbox"><span></span></label></div>
+          <div class="setting-row"><div><strong>Remember this device</strong><p>Keep local preferences on this browser.</p></div><label class="switch"><input id="remember-device" type="checkbox" checked><span></span></label></div>
+        </div>
+      </section>
+      <section class="settings-section" id="privacy">
+        <div class="section-title"><div><span class="section-number">03</span><h2>Privacy & data</h2></div><p>Know where your preferences live.</p></div>
+        <div class="settings-card privacy-card"><span class="privacy-icon">◇</span><div><strong>Stored on this device</strong><p>Profile name, theme, and recent-project shortcuts are stored in this browser. Clearing browser data may remove them. Online account sync is not enabled here.</p></div><button type="button" class="clear-button" id="clear-local">Clear local preferences</button></div>
+      </section>
+      <footer class="settings-footer"><span>retzef engine</span><span>Created with Retzef Engine · 2026</span><a href="/studio.html">Open Studio ↗</a></footer>
+    </main>
+  </div>
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+  <script src="/settings.js" defer></script>
+</body>
+</html>
