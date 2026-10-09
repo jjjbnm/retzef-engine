@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
   <meta name="theme-color" content="#0b101a"><meta name="description" content="Retzef Studio — A 3D creation workspace for websites, apps, and games.">
-  <link rel="manifest" href="/manifest.webmanifest"><link rel="icon" href="/icons/retzef-engine-logo-192.png" type="image/svg+xml"><link rel="stylesheet" href="/studio.css?v=6">
+  <link rel="manifest" href="/manifest.webmanifest"><link rel="icon" href="/icons/retzef-engine-logo-192.png" type="image/svg+xml"><link rel="stylesheet" href="/studio.css?v=7">
   <title>retzef engine Studio</title>
 </head>
 <body>
@@ -32,19 +32,19 @@
 4
 5
 6
-7</pre><textarea class="code-editor" id="code-editor" spellcheck="false" aria-label="Code editor">const world = workspace.get('World');
+7</pre><textarea class="code-editor" id="code-editor" spellcheck="false" aria-label="Code editor — maximum 10 MB" data-max-bytes="10485760">const world = workspace.get('World');
 
 function onSpawn(player) {
   player.position = world.spawnPoint;
   console.log('Player joined Retzef World');
 }
 
-world.on('playerSpawn', onSpawn);</textarea></div><div class="code-status"><span id="language-status">JavaScript · MainScript</span><span>UTF-8</span><span>Ln 1, Col 1</span></div></div><aside class="script-inspector"><div class="script-inspector-head">SCRIPT PROPERTIES</div><div class="script-property"><span>Name</span><b>MainScript</b></div><div class="script-property"><span>Type</span><b id="script-type-label">Script</b></div><div class="script-property"><span>Target</span><b>World 01</b></div><div class="script-property"><span>Runtime</span><b class="green-text">Ready</b></div><div class="script-help"><span>✦</span><strong>Script AI</strong><p>Ask AI to build a function, fix a bug, or explain code.</p><button data-script-ai>Improve code</button></div></aside></div><div class="console-bar"><div class="console-tabs"><button class="active">Console</button><button>Problems <b>0</b></button><button>Output</button></div><span id="console-output">Ready — choose a language and press Run.</span></div>
+world.on('playerSpawn', onSpawn);</textarea></div><div class="code-status"><span id="language-status">JavaScript · MainScript</span><span id="code-size">0 B / 10 MB</span><span>UTF-8</span><span>Ln 1, Col 1</span></div></div><aside class="script-inspector"><div class="script-inspector-head">SCRIPT PROPERTIES</div><div class="script-property"><span>Name</span><b>MainScript</b></div><div class="script-property"><span>Type</span><b id="script-type-label">Script</b></div><div class="script-property"><span>Target</span><b>World 01</b></div><div class="script-property"><span>Runtime</span><b class="green-text">Ready</b></div><div class="script-help"><span>✦</span><strong>Script AI</strong><p>Ask AI to build a function, fix a bug, or explain code.</p><button data-script-ai>Improve code</button></div></aside></div><div class="console-bar"><div class="console-tabs"><button class="active">Console</button><button>Problems <b>0</b></button><button>Output</button></div><span id="console-output">Ready — choose a language and press Run.</span></div>
     </section>
     <footer class="studio-bottom"><div><span class="status-dot"></span> RETZEF ENGINE RUNTIME <span class="muted">· local preview</span></div><div class="bottom-hint"><span>Drag assets into the world</span><kbd>⌘</kbd><kbd>K</kbd><span>Commands</span></div><div>v0.3.0 <span class="muted">· PWA</span></div></footer>
   </div>
   <div class="model-drawer" id="model-drawer" hidden><div class="drawer-card"><div class="drawer-head"><div><span class="eyebrow">AI MODEL LIBRARY / LIVE</span><h2>Choose your project brain</h2><p>Only models found in the live Manus catalog are shown as available.</p></div><button class="drawer-close" data-close-models>×</button></div><div class="model-filters"><button class="filter active" data-filter="all">All</button><button class="filter" data-filter="OpenAI">OpenAI</button><button class="filter" data-filter="Anthropic">Claude</button><button class="filter" data-filter="Google">Gemini</button></div><div class="model-list" id="model-list"></div><div class="drawer-foot"><span id="catalog-status">Loaded from Manus catalog</span><span>models.json · verified</span></div></div></div>
   <div class="studio-toast" id="studio-toast" role="status" aria-live="polite"></div>
-  <script src="/studio.js?v=6" defer></script>
+  <script src="/studio.js?v=7" defer></script>
 </body>
 </html>

@@ -58,6 +58,8 @@
   const languageStatus = document.querySelector('#language-status');
   const codeBreadcrumb = document.querySelector('#code-breadcrumb');
   const consoleOutput = document.querySelector('#console-output');
+  const codeSize = document.querySelector('#code-size');
+  const MAX_CODE_BYTES = 10 * 1024 * 1024;
   const templates = {
     html: '<!doctype html>\n<html lang="he">\n  <body>\n    <h1>Retzef World</h1>\n  </body>\n</html>',
     css: 'body {\n  margin: 0;\n  background: #101a2d;\n  color: #f5f2eb;\n}',
@@ -84,14 +86,30 @@
     api: 'POST /v1/worlds/WORLD_01/scripts/run\nContent-Type: application/json\n\n{\n  "script": "MainScript",\n  "runtime": "retzef"\n}',
     luau: "local Players = game:GetService('Players')\nlocal spawnPoint = workspace.SpawnPoint\n\nPlayers.PlayerAdded:Connect(function(player)\n  player.CharacterAdded:Connect(function(character)\n    character:PivotTo(spawnPoint.CFrame)\n  end)\nend)"
   };
-  const updateLineNumbers = () => { if (!lineNumbers || !codeEditor) return; const count = codeEditor.value.split('\n').length; lineNumbers.textContent = Array.from({length: count}, (_, index) => index + 1).join('\n'); };
+  const byteLength = (value) => new TextEncoder().encode(value).length;
+  const formatBytes = (bytes) => bytes < 1024 ? `${bytes} B` : bytes < 1024 * 1024 ? `${(bytes / 1024).toFixed(1)} KB` : `${(bytes / (1024 * 1024)).toFixed(2)} MB`;
+  const truncateToBytes = (value, limit) => { if (byteLength(value) <= limit) return value; let low = 0; let high = value.length; while (low < high) { const mid = Math.ceil((low + high) / 2); if (byteLength(value.slice(0, mid)) <= limit) low = mid; else high = mid - 1; } return value.slice(0, low); };
+  const updateCodeSize = () => { if (!codeEditor || !codeSize) return; const bytes = byteLength(codeEditor.value); codeSize.textContent = `${formatBytes(bytes)} / 10 MB`; codeSize.classList.toggle('limit-warning', bytes > MAX_CODE_BYTES * 0.9); };
+  const updateLineNumbers = () => { if (!lineNumbers || !codeEditor) return; const count = codeEditor.value.split('\n').length; lineNumbers.textContent = Array.from({length: count}, (_, index) => index + 1).join('\n'); updateCodeSize(); };
+  const enforceCodeLimit = (announce = false) => { if (!codeEditor) return; const bytes = byteLength(codeEditor.value); if (bytes <= MAX_CODE_BYTES) { updateCodeSize(); return; } codeEditor.value = truncateToBytes(codeEditor.value, MAX_CODE_BYTES); updateLineNumbers(); if (announce) showToast('Code was limited to 10 MB. The beginning of your code was preserved.'); };
   const updateScriptMeta = () => { if (!languageSelect) return; const label = languageSelect.options[languageSelect.selectedIndex].text; languageStatus.textContent = `${label} · ${scriptType.value}`; codeBreadcrumb.textContent = `World 01 / MainScript.${languageSelect.value === 'javascript' ? 'js' : languageSelect.value}`; updateLineNumbers(); };
   const openScriptWorkspace = () => { scriptWorkspace.hidden = false; updateLineNumbers(); codeEditor.focus(); };
   document.querySelectorAll('[data-open-scripts]').forEach((item) => item.addEventListener('click', openScriptWorkspace));
   document.querySelector('[data-close-scripts]').addEventListener('click', () => { scriptWorkspace.hidden = true; });
   languageSelect.addEventListener('change', () => { codeEditor.value = templates[languageSelect.value] || `// ${languageSelect.options[languageSelect.selectedIndex].text} script\n\n// Start building your Retzef world here`; updateScriptMeta(); showToast(`${languageSelect.options[languageSelect.selectedIndex].text} loaded into the editor.`); });
   scriptType.addEventListener('change', () => { document.querySelector('#script-type-label').textContent = scriptType.value; updateScriptMeta(); showToast(`${scriptType.value} selected.`); });
-  codeEditor.addEventListener('input', updateLineNumbers);
+  codeEditor.addEventListener('input', () => { enforceCodeLimit(false); updateLineNumbers(); });
+  codeEditor.addEventListener('paste', (event) => {
+    const pasted = event.clipboardData?.getData('text') || '';
+    const start = codeEditor.selectionStart; const end = codeEditor.selectionEnd;
+    const current = codeEditor.value.slice(0, start) + codeEditor.value.slice(end);
+    const remaining = MAX_CODE_BYTES - byteLength(current);
+    if (byteLength(pasted) > remaining) {
+      event.preventDefault();
+      codeEditor.setRangeText(truncateToBytes(pasted, Math.max(0, remaining)), start, end, 'end');
+      enforceCodeLimit(true); updateLineNumbers();
+    }
+  });
   document.querySelector('[data-script-run]').addEventListener('click', () => { updateLineNumbers(); consoleOutput.textContent = `Run prepared · ${languageSelect.options[languageSelect.selectedIndex].text} · no errors`; showToast('Script ready to run in retzef engine Runtime.'); });
   document.querySelector('[data-script-save]').addEventListener('click', () => { consoleOutput.textContent = 'Saved locally · MainScript'; showToast('Script saved locally.'); });
   document.querySelector('[data-new-script]').addEventListener('click', () => showToast('New script added to Explorer.'));

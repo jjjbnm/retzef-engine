@@ -41,3 +41,5 @@ html[dir="ltr"] .left-panel,html[dir="ltr"] .right-panel,html[dir="ltr"] .script
 .is-hidden{display:none!important}.requested-model{border-style:dashed;border-color:#806a43!important;background:#211e1b!important}.requested-model .provider-badge{color:#f4c95d;border-color:#806a43}.requested-model .model-tier{color:#f4c95d}
 
 .viewport.grid-hidden .world-grid{opacity:0}.right-panel.compact .inspector-scroll{opacity:.58;filter:saturate(.6)}.accent-button.published{background:#4fd1a5;color:#07131b}
+
+#code-size{font-variant-numeric:tabular-nums}.limit-warning{color:#f3b562!important}

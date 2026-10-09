@@ -14,6 +14,7 @@
 - [x] רשימת המודלים מוצגת רק מתוך קטלוג Manus החי המאומת, בלי להציג שמות שאינם זמינים בפועל.
 - [x] Script Workspace נפתח מתוך ה‑Studio וכולל Script, LocalScript, ModuleScript, ServerScript ו‑ClientScript.
 - [x] Script Workspace כולל רשימת קבצים, עורך קוד עם מספרי שורות, Console/Problems/Output, Run ו‑Save.
+- [x] עורך הקוד מאפשר הדבקה ועריכה עד 10MB לפי גודל בתים אמיתי, מציג מונה גודל, מונע חריגה ושומר את תחילת הקוד כאשר הדבקה גדולה מהמגבלה.
 - [x] בורר השפות כולל HTML, CSS, JavaScript, Python, TypeScript, Node.js, Java, C, C++, C#, Rust, PHP, Ruby, Swift, Kotlin, Go, Dart, Lua, GDScript, SQL, Assembly, npm, API ו‑Luau.
 - [x] בחירת שפה מחליפה קוד דוגמה ומעדכנת את שם השפה והקובץ בעורך.
 - [x] קוד המקור נשמר ב‑GitHub והפרויקט מחובר ל‑Vercel.
