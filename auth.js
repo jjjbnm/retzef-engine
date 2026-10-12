@@ -1,0 +1,20 @@
+(() => {
+  const views = { signIn: document.querySelector('#sign-in-view'), create: document.querySelector('#create-view'), email: document.querySelector('#email-form'), password: document.querySelector('#password-form'), otp: document.querySelector('#otp-form'), consent: document.querySelector('#consent-view') };
+  const title = document.querySelector('#auth-title');
+  const subtitle = document.querySelector('#auth-subtitle');
+  const message = document.querySelector('#auth-message');
+  let mode = 'signIn';
+  const allViews = Object.values(views);
+  const setMessage = (text) => { message.textContent = text; };
+  const show = (name) => { allViews.forEach((view) => { view.hidden = true; }); views[name].hidden = false; setMessage(''); };
+  const showHome = (nextMode = mode) => { mode = nextMode; title.innerHTML = mode === 'create' ? 'Create your<br><em>next chapter.</em>' : 'Sign in to keep<br><em>your momentum.</em>'; subtitle.textContent = mode === 'create' ? 'Create an account to keep your projects and progress together.' : 'Choose how you want to access Retzef Engine.'; show(mode === 'create' ? 'create' : 'signIn'); };
+  const previewNotice = (provider) => { setMessage(`${provider} sign-in is not connected in this preview. Configure the provider and server-side callback before enabling it.`); };
+  document.querySelectorAll('[data-show]').forEach((button) => button.addEventListener('click', () => showHome(button.dataset.show)));
+  document.querySelectorAll('[data-provider]').forEach((button) => button.addEventListener('click', () => previewNotice(button.dataset.provider)));
+  document.querySelectorAll('[data-method]').forEach((button) => button.addEventListener('click', () => { show(button.dataset.method); if (button.hasAttribute('data-create-email')) mode = 'create'; }));
+  document.querySelectorAll('[data-back]').forEach((button) => button.addEventListener('click', () => { if (mode === 'create') showHome('create'); else showHome('signIn'); }));
+  document.querySelector('#email-form').addEventListener('submit', (event) => { event.preventDefault(); const input = document.querySelector('#email'); if (!input.checkValidity()) { input.reportValidity(); return; } document.querySelector('#otp-email').textContent = input.value; show('otp'); });
+  document.querySelector('#password-form').addEventListener('submit', (event) => { event.preventDefault(); setMessage('Password sign-in is not connected in this preview. No credentials were submitted.'); });
+  document.querySelector('#otp-form').addEventListener('submit', (event) => { event.preventDefault(); setMessage('Email delivery is not connected in this preview. No verification code was sent.'); });
+  document.querySelector('[data-consent]').addEventListener('click', () => setMessage('OAuth is not active yet. The authorization server, PKCE validation and registered redirect URI must be configured first.'));
+})();

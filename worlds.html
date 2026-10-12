@@ -1,0 +1,333 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#0b1020">
+<meta name="description" content="Explore, play and build your own block worlds in Retzef Worlds.">
+<link rel="manifest" href="/worlds.webmanifest">
+<link rel="icon" href="/icons/retzef-engine-logo-192.png">
+<title>Retzef Worlds — Play. Build. Imagine.</title>
+<style>
+:root{color-scheme:dark;--bg:#080d19;--panel:#101a2c;--panel2:#15223a;--line:#283956;--text:#f5f8ff;--muted:#9aa9c2;--cyan:#57e4ff;--violet:#9b8cff;--orange:#ffb45d;--green:#66e3b4}
+*{box-sizing:border-box}html,body{margin:0;width:100%;height:100%;overflow:hidden;background:var(--bg);color:var(--text);font:14px/1.4 Inter,ui-sans-serif,system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif}button,input{font:inherit}button{color:inherit;cursor:pointer;border:1px solid var(--line);background:#182640;border-radius:12px;padding:10px 13px;min-height:42px;transition:transform .15s,border-color .15s,background .15s}button:hover{border-color:#6b8dbd;background:#203454}button:active{transform:scale(.98)}button.primary{background:linear-gradient(135deg,#26badc,#7c6aff);border:0;color:#071120;font-weight:850}button.ghost{background:#101a2c}button.danger{border-color:#754351;color:#ffb4c0}button:disabled{opacity:.45;cursor:not-allowed}
+#app{height:100dvh;display:grid;grid-template-rows:64px 56px minmax(0,1fr)}.topbar{display:flex;align-items:center;gap:12px;padding:0 18px;border-bottom:1px solid #1e2a40;background:#0b1221;z-index:5}.brand{display:flex;align-items:center;gap:10px;min-width:190px}.brand-mark{width:35px;height:35px;border-radius:11px;background:linear-gradient(135deg,var(--cyan),var(--violet));display:grid;place-items:center;color:#071120;font-weight:1000;font-size:21px;box-shadow:0 5px 24px #57e4ff26}.brand strong{display:block;letter-spacing:.1px;font-size:15px}.brand small{display:block;color:var(--muted);font-size:10px;letter-spacing:1.7px;font-weight:800}.top-actions{margin-left:auto;display:flex;align-items:center;gap:8px}.status-pill{border:1px solid #27465a;color:#8ceaff;background:#102538;border-radius:999px;padding:7px 10px;font-size:11px;font-weight:800}.avatar-mini{width:35px;height:35px;border-radius:12px;background:#352e69;display:grid;place-items:center;font-size:20px}
+.tabs{display:flex;align-items:stretch;gap:5px;padding:7px 16px;background:#0d1526;border-bottom:1px solid #1b2941;overflow:auto;scrollbar-width:none}.tabs::-webkit-scrollbar{display:none}.tab{white-space:nowrap;display:flex;align-items:center;gap:8px;padding:8px 15px;border:1px solid transparent;background:transparent;color:#9fadc4;border-radius:11px;min-height:40px;font-weight:750}.tab.active{color:#f8fbff;background:#182742;border-color:#304463}.tab .ico{font-size:16px}
+main{min-height:0;position:relative;overflow:hidden;background:radial-gradient(ellipse at 50% 5%,#17294a 0%,#0b1324 48%,#080d19 100%)}#world-canvas{position:absolute;inset:0;width:100%;height:100%;display:block;touch-action:none;outline:none}.view{position:absolute;inset:0;display:none;overflow:auto;padding:clamp(14px,3vw,30px);pointer-events:none}.view.active{display:block}.view>*{pointer-events:auto}.hero{max-width:780px;padding:18px 0 14px}.eyebrow{font-size:10px;letter-spacing:2.2px;font-weight:900;color:var(--cyan);text-transform:uppercase}.hero h1{font-size:clamp(29px,5vw,52px);letter-spacing:-1.8px;line-height:1.02;margin:10px 0 12px;max-width:620px}.gradient-text{background:linear-gradient(100deg,#fff,#6be6ff 52%,#a79aff);-webkit-background-clip:text;background-clip:text;color:transparent}.hero p{color:#a8b7cf;max-width:550px;font-size:15px;line-height:1.65;margin:0 0 18px}.hero-actions{display:flex;gap:9px;flex-wrap:wrap}.section-head{display:flex;align-items:end;justify-content:space-between;gap:10px;margin:22px 0 12px;max-width:1080px}.section-head h2{font-size:17px;margin:0}.section-head p{font-size:12px;color:var(--muted);margin:4px 0 0}.world-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:13px;max-width:1080px}.world-card{overflow:hidden;border:1px solid #2a3b59;border-radius:17px;background:linear-gradient(180deg,#17253d,#101a2b);box-shadow:0 12px 30px #0002}.world-art{height:130px;position:relative;overflow:hidden;display:flex;align-items:center;justify-content:center;font-size:50px;background:radial-gradient(circle at 70% 20%,#5e6eff70,transparent 35%),linear-gradient(135deg,#12334a,#1c2450 60%,#412b68)}.world-art.obby{background:radial-gradient(circle at 60% 20%,#ffb45d66,transparent 40%),linear-gradient(135deg,#43264f,#20234e,#0d5963)}.world-art.sandbox{background:radial-gradient(circle at 50% 25%,#66e3b477,transparent 35%),linear-gradient(135deg,#104e54,#24345a,#28224b)}.art-chip{position:absolute;left:12px;top:12px;border-radius:7px;background:#07101cbb;border:1px solid #ffffff22;padding:5px 8px;font-size:9px;font-weight:900;letter-spacing:1px}.world-info{padding:13px}.world-info h3{margin:0 0 5px;font-size:15px}.world-info p{margin:0 0 12px;color:#9eafc8;font-size:12px;min-height:34px;line-height:1.5}.card-bottom{display:flex;align-items:center;justify-content:space-between;gap:8px}.tiny-meta{font-size:10px;color:#8294af}.card-bottom button{padding:8px 12px;min-height:36px;font-size:12px}
+.panel{background:#101a2bde;border:1px solid #2a3c58;border-radius:17px;padding:15px;backdrop-filter:blur(16px);box-shadow:0 20px 50px #0003}.floating-panel{position:absolute;top:16px;left:16px;width:min(300px,calc(100% - 32px));max-height:calc(100% - 32px);overflow:auto}.panel h2,.panel h3{margin:0 0 8px}.panel p{color:var(--muted);font-size:12px;line-height:1.55}.label{display:block;font-size:11px;color:#9aaec8;font-weight:800;margin:13px 0 7px}.field{width:100%;background:#0b1424;color:#f5f8ff;border:1px solid #2a3b57;border-radius:10px;padding:11px 12px;outline:none;min-height:42px}.field:focus{border-color:var(--cyan)}.toolbar-row{display:flex;gap:7px;flex-wrap:wrap}.toolbar-row>*{flex:1}.color-row{display:flex;gap:8px;flex-wrap:wrap}.swatch{width:32px;height:32px;min-height:32px;padding:0;border-radius:10px;border:2px solid #ffffff24}.swatch.selected{outline:2px solid white;outline-offset:2px}.edit-hint{font-size:11px;color:#9db0ca;line-height:1.5;margin-top:10px}
+#play-hud{position:absolute;inset:0;pointer-events:none;display:none}#play-hud.active{display:block}.hud-chip{position:absolute;top:16px;right:16px;border:1px solid #4b5c7c;background:#0c1426d9;border-radius:12px;padding:9px 13px;font-weight:850;backdrop-filter:blur(12px)}.hud-chip span{color:var(--cyan)}#play-tip{position:absolute;left:50%;top:16px;transform:translateX(-50%);max-width:calc(100% - 190px);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;border-radius:999px;background:#0c1426cc;border:1px solid #2a3b57;padding:9px 13px;font-size:11px;color:#d8e4f8}
+#touch-controls{position:absolute;inset:0;pointer-events:none;display:none}#touch-controls.active{display:block}.joystick{position:absolute;left:20px;bottom:22px;width:116px;height:116px;border-radius:50%;border:1px solid #d8e8ff55;background:#13233c99;pointer-events:auto;touch-action:none;box-shadow:inset 0 0 0 8px #ffffff08}.stick{position:absolute;width:45px;height:45px;left:35px;top:35px;border-radius:50%;background:linear-gradient(135deg,#57e4ff,#8d7bff);box-shadow:0 4px 18px #57e4ff44;pointer-events:none}.jump-btn{position:absolute;right:24px;bottom:34px;width:76px;height:76px;border-radius:50%;background:linear-gradient(135deg,#ffbf70,#ff7e82);color:#20121b;font-size:12px;font-weight:1000;pointer-events:auto;border:3px solid #ffffff44;box-shadow:0 8px 25px #ff7e8233;touch-action:none}.pause-btn{position:absolute;right:17px;top:68px;pointer-events:auto;background:#101a2cdd}
+.empty-state{border:1px dashed #344966;border-radius:17px;padding:28px;text-align:center;color:#a2b2ca;max-width:700px;background:#101a2b99}.empty-state strong{display:block;color:white;font-size:16px;margin:8px}.empty-state p{font-size:12px}.library-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;max-width:1000px}.saved-card{border:1px solid #2b3d59;border-radius:15px;background:#111c30;padding:14px}.saved-card h3{font-size:14px;margin:0 0 5px}.saved-card p{font-size:11px;color:var(--muted);margin:0 0 12px}.saved-card .toolbar-row{margin-top:10px}.saved-card button{font-size:11px;padding:8px 10px}
+.profile-card{max-width:650px}.profile-row{display:flex;align-items:center;gap:13px;margin:16px 0}.big-avatar{width:64px;height:64px;border-radius:19px;background:linear-gradient(135deg,#57e4ff,#9b8cff);display:grid;place-items:center;font-size:36px}.profile-row h2{margin:0}.profile-row p{margin:3px 0;color:var(--muted);font-size:12px}.setting-line{display:flex;align-items:center;justify-content:space-between;gap:12px;border-top:1px solid #253650;padding:13px 0}.setting-line small{display:block;color:var(--muted);font-size:11px;margin-top:3px}
+.toast{position:absolute;bottom:18px;left:50%;transform:translate(-50%,15px);opacity:0;pointer-events:none;background:#eaf7ff;color:#0b1424;padding:11px 16px;border-radius:12px;font-weight:800;font-size:12px;box-shadow:0 8px 30px #0006;transition:opacity .2s,transform .2s;z-index:20;max-width:calc(100% - 30px);text-align:center}.toast.show{opacity:1;transform:translate(-50%,0)}
+#loading{position:absolute;inset:0;display:grid;place-items:center;background:#080d19;z-index:30;text-align:center;padding:20px}#loading .loader{width:42px;height:42px;border:3px solid #273a57;border-top-color:var(--cyan);border-radius:50%;animation:spin .8s linear infinite;margin:0 auto 16px}@keyframes spin{to{transform:rotate(360deg)}}#loading p{color:var(--muted);font-size:12px;max-width:350px}
+@media(max-width:760px){#app{grid-template-rows:58px 53px minmax(0,1fr)}.topbar{padding:0 12px}.brand{min-width:0}.brand small{font-size:9px}.status-pill{display:none}.tabs{padding:6px 9px}.tab{padding:8px 12px}.world-grid,.library-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.world-art{height:105px}.view{padding:14px}.hero{padding-top:12px}.hero p{font-size:13px}.floating-panel{top:10px;left:10px;width:min(275px,calc(100% - 20px));padding:12px}.panel p{margin:6px 0}.section-head{margin-top:18px}}
+@media(max-width:450px){.world-grid,.library-grid{grid-template-columns:1fr}.world-card{display:grid;grid-template-columns:105px minmax(0,1fr)}.world-art{height:100%;min-height:155px}.world-info p{min-height:0}.brand strong{font-size:13px}.brand-mark{width:32px;height:32px}.hero h1{letter-spacing:-1px}.hero p{max-width:340px}.hero-actions button{flex:1}.toolbar-row button{padding:9px 8px;font-size:11px}#play-tip{top:10px;font-size:10px}#touch-controls .joystick{width:102px;height:102px;left:15px;bottom:16px}.stick{left:28px;top:28px}.jump-btn{right:17px;bottom:24px;width:69px;height:69px}}
+@media(prefers-reduced-motion:reduce){*{animation-duration:.01ms!important;transition-duration:.01ms!important}}
+</style>
+</head>
+<body>
+<div id="app">
+<header class="topbar">
+  <div class="brand"><div class="brand-mark">R</div><div><strong>Retzef Worlds</strong><small>PLAY · BUILD · IMAGINE</small></div></div>
+  <div class="top-actions"><span class="status-pill">● FREE FOREVER</span><button id="quick-create" class="primary">＋ Create</button><div class="avatar-mini">🧑‍🚀</div></div>
+</header>
+<nav class="tabs" aria-label="Main navigation">
+  <button class="tab active" data-view="discover"><span class="ico">✦</span> Discover</button>
+  <button class="tab" data-view="play"><span class="ico">▶</span> Play</button>
+  <button class="tab" data-view="create"><span class="ico">▦</span> Create</button>
+  <button class="tab" data-view="library"><span class="ico">▣</span> My Worlds</button>
+  <button class="tab" data-view="profile"><span class="ico">◉</span> Profile</button>
+</nav>
+<main id="stage">
+  <canvas id="world-canvas" aria-label="Interactive 3D world"></canvas>
+  <section class="view active" id="view-discover">
+    <div class="hero">
+      <div class="eyebrow">YOUR NEXT ADVENTURE STARTS HERE</div>
+      <h1>Big worlds.<br><span class="gradient-text">Your imagination.</span></h1>
+      <p>Jump into colorful block worlds, beat the course, or build a place that's completely yours. No payments. Just play and create.</p>
+      <div class="hero-actions"><button class="primary" id="hero-play">▶ Explore worlds</button><button id="hero-build">▦ Build your world</button></div>
+    </div>
+    <div class="section-head"><div><h2>Pick your next world</h2><p>Original worlds made for exploring and experimenting.</p></div></div>
+    <div class="world-grid">
+      <article class="world-card"><div class="world-art"><span class="art-chip">ADVENTURE</span>🏝️</div><div class="world-info"><h3>Sky Islands</h3><p>Hop between floating islands and find the glowing crystals.</p><div class="card-bottom"><span class="tiny-meta">3D · EXPLORATION</span><button class="primary" data-play-world="sky">Play ▶</button></div></div></article>
+      <article class="world-card"><div class="world-art obby"><span class="art-chip">OBBY</span>🌈</div><div class="world-info"><h3>Neon Obby</h3><p>Jump across colorful platforms and reach the finish gate.</p><div class="card-bottom"><span class="tiny-meta">3D · PLATFORMER</span><button class="primary" data-play-world="obby">Play ▶</button></div></div></article>
+      <article class="world-card"><div class="world-art sandbox"><span class="art-chip">SANDBOX</span>🧱</div><div class="world-info"><h3>Builder's Cove</h3><p>A calm place to try blocks, colors, and your own ideas.</p><div class="card-bottom"><span class="tiny-meta">3D · BUILDING</span><button class="primary" data-play-world="sandbox">Play ▶</button></div></div></article>
+    </div>
+  </section>
+  <section class="view" id="view-play">
+    <div id="play-hud"><div id="play-tip">Move with WASD or the joystick · Space to jump</div><div class="hud-chip">CRYSTALS <span id="coin-count">0 / 5</span></div><button class="pause-btn" id="pause-game">Ⅱ Pause</button></div>
+    <div id="touch-controls"><div class="joystick" id="joystick"><div class="stick" id="stick"></div></div><button class="jump-btn" id="jump-button">JUMP ↑</button></div>
+    <div class="floating-panel panel" id="play-panel"><div class="eyebrow">PLAY MODE</div><h2 id="play-title">Sky Islands</h2><p id="play-description">Explore the world, collect crystals, and find the glowing goal.</p><div class="toolbar-row"><button id="restart-game">↻ Restart</button><button id="play-to-build">▦ Build</button></div><p class="edit-hint">Keyboard: WASD / arrow keys to move, Space to jump. On a phone, use the joystick and Jump button.</p></div>
+  </section>
+  <section class="view" id="view-create">
+    <div class="floating-panel panel">
+      <div class="eyebrow">WORLD EDITOR</div><h2>Build something cool</h2><p>Tap the grid to place blocks. Tap a block to select it, or use Erase to remove it. Your builds stay on this device.</p>
+      <label class="label" for="world-name">WORLD NAME</label><input class="field" id="world-name" maxlength="40" value="My New World" placeholder="Name your world">
+      <label class="label">BLOCK TYPE</label><div class="toolbar-row"><button class="selected" id="type-cube">▦ Cube</button><button id="type-glow">✦ Glow</button><button id="type-platform">▬ Platform</button></div>
+      <label class="label">BLOCK COLOR</label><div class="color-row" id="color-row"><button class="swatch selected" data-color="#57e4ff" style="background:#57e4ff" aria-label="Cyan"></button><button class="swatch" data-color="#9b8cff" style="background:#9b8cff" aria-label="Violet"></button><button class="swatch" data-color="#ffb45d" style="background:#ffb45d" aria-label="Orange"></button><button class="swatch" data-color="#66e3b4" style="background:#66e3b4" aria-label="Mint"></button><button class="swatch" data-color="#ff7895" style="background:#ff7895" aria-label="Pink"></button><button class="swatch" data-color="#f4f7ff" style="background:#f4f7ff" aria-label="White"></button></div>
+      <label class="label">EDIT TOOLS</label><div class="toolbar-row"><button id="erase-mode">⌫ Erase: Off</button><button id="clear-world" class="danger">Clear</button></div>
+      <div class="toolbar-row" style="margin-top:8px"><button class="primary" id="save-world">Save world</button><button id="test-world">▶ Test play</button></div>
+      <div class="edit-hint">Tip: drag on empty space to rotate the camera. Saved worlds are stored locally in this browser.</div>
+    </div>
+  </section>
+  <section class="view" id="view-library">
+    <div class="hero"><div class="eyebrow">YOUR CREATIONS</div><h1>My <span class="gradient-text">Worlds</span></h1><p>Worlds you save on this device appear here. Reopen a build to keep creating, or test it in play mode.</p><div class="hero-actions"><button class="primary" id="library-create">＋ New world</button></div></div>
+    <div id="saved-worlds" class="library-grid"></div>
+  </section>
+  <section class="view" id="view-profile">
+    <div class="panel profile-card"><div class="eyebrow">PLAYER PROFILE</div><div class="profile-row"><div class="big-avatar">🧑‍🚀</div><div><h2>World Explorer</h2><p>Guest profile · saved on this device</p></div></div><div class="setting-line"><div><strong>Sound effects</strong><small>Play simple game sounds</small></div><button id="sound-toggle">On</button></div><div class="setting-line"><div><strong>Reduced motion</strong><small>Respect your device's motion preference</small></div><span style="color:var(--green);font-weight:800">Automatic</span></div><div class="setting-line"><div><strong>Privacy</strong><small>No public chat, DMs, location, or contact access in this prototype.</small></div><span style="color:var(--green);font-weight:800">Local-first</span></div><div class="setting-line"><div><strong>Reset local worlds</strong><small>Delete all worlds saved in this browser.</small></div><button class="danger" id="reset-data">Reset</button></div><p style="font-size:11px">Retzef Worlds is an original prototype. Online multiplayer, cloud publishing, and accounts are not included yet. No subscriptions or payments.</p></div>
+  </section>
+  <div id="toast" class="toast" role="status" aria-live="polite"></div>
+  <div id="loading"><div><div class="loader"></div><strong>Building your world…</strong><p>Starting the 3D scene. This may take a moment on your phone.</p></div></div>
+</main>
+</div>
+<script type="module">
+import * as THREE from 'https://cdn.jsdelivr.net/npm/three@0.164.1/build/three.module.js';
+
+const $ = s => document.querySelector(s);
+const $$ = s => [...document.querySelectorAll(s)];
+const canvas = $('#world-canvas');
+const renderer = new THREE.WebGLRenderer({canvas, antialias:true, alpha:true});
+renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 1.7));
+renderer.setSize(canvas.clientWidth || innerWidth, canvas.clientHeight || innerHeight, false);
+renderer.shadowMap.enabled = true;
+renderer.shadowMap.type = THREE.PCFSoftShadowMap;
+renderer.outputColorSpace = THREE.SRGBColorSpace;
+renderer.toneMapping = THREE.ACESFilmicToneMapping;
+renderer.toneMappingExposure = 1.1;
+
+const scene = new THREE.Scene();
+scene.background = new THREE.Color('#0b1427');
+scene.fog = new THREE.Fog('#0b1427', 22, 65);
+const camera = new THREE.PerspectiveCamera(55, 1, .1, 120);
+camera.position.set(7,8,11);
+scene.add(new THREE.HemisphereLight(0xb9e8ff, 0x18203b, 2.1));
+const sun = new THREE.DirectionalLight(0xffffff, 3.0);
+sun.position.set(-7,14,8); sun.castShadow = true; sun.shadow.mapSize.set(1024,1024);
+sun.shadow.camera.left=-22;sun.shadow.camera.right=22;sun.shadow.camera.top=22;sun.shadow.camera.bottom=-22;scene.add(sun);
+const fill = new THREE.PointLight(0x657dff, 18, 35); fill.position.set(5,7,-6); scene.add(fill);
+const worldRoot = new THREE.Group(); scene.add(worldRoot);
+const decorationRoot = new THREE.Group(); scene.add(decorationRoot);
+const buildPlane = new THREE.Mesh(new THREE.PlaneGeometry(80,80), new THREE.MeshBasicMaterial({visible:false,side:THREE.DoubleSide}));
+buildPlane.rotation.x=-Math.PI/2;buildPlane.position.y=.01;scene.add(buildPlane);
+const grid = new THREE.GridHelper(60,60,'#4e77a5','#263c5d');grid.position.y=.015;grid.material.transparent=true;grid.material.opacity=.34;scene.add(grid);
+
+const colors=['#57e4ff','#9b8cff','#ffb45d','#66e3b4','#ff7895','#f4f7ff'];
+const worlds={
+ sky:{name:'Sky Islands',description:'Hop between floating islands, collect five crystals, and reach the glowing goal.',spawn:[0,0,5],blocks:[
+  [-4,-.5,1,4,1,4,'#235b68'],[0,-.5,5,4,1,4,'#286779'],[4,1,1,3,1,3,'#2d6f78'],[7,2,-3,3,1,3,'#435a94'],[2,3,-6,4,1,4,'#4d4a89'],[-3,1,-4,3,1,3,'#397d76'],[-7,0,-1,3,1,3,'#3d627c'],[9,-.5,3,3,1,3,'#3e5479'],[0,-1,0,25,1,25,'#162744']
+ ],coins:[[-4,1.4,1],[4,2.4,1],[7,3.4,-3],[2,4.4,-6],[-3,2.4,-4]],goal:[2,4.2,-6]},
+ obby:{name:'Neon Obby',description:'Cross the neon platforms, grab crystals, and find the finish gate.',spawn:[-7,0,6],blocks:[
+  [-7,-.5,6,5,1,4,'#253c63'],[-3,0,3,2,1,2,'#7b48b5'],[0,.5,0,2,1,2,'#e35b8c'],[3,1,-3,2,1,2,'#ffad53'],[6,1.5,-6,3,1,3,'#52c5d9'],[0,-1,1,28,1,28,'#172541']
+ ],coins:[[-3,1.2,3],[0,1.7,0],[3,2.2,-3],[6,2.7,-6],[-6,1.2,6]],goal:[6,2.8,-6]},
+ sandbox:{name:"Builder's Cove",description:'A relaxed sandbox for exploring blocks and trying out building ideas.',spawn:[0,0,4],blocks:[
+  [0,-.5,0,18,1,18,'#21505d'],[-5,0,-3,3,1,3,'#34766e'],[-1,0,-4,3,1,3,'#5b4a91'],[3,0,-4,3,1,3,'#326b91'],[6,0,-1,3,1,3,'#477d7b'],[-4,0,4,3,1,3,'#7b5b45'],[2,0,4,3,1,3,'#365b86']
+ ],coins:[[0,1.5,-4],[3,1.5,-4],[-4,1.5,4]],goal:[6,1.2,-1]}
+};
+let activeView='discover', mode='play', currentWorld='sky', currentData=null, editBlocks=[], solidMeshes=[], coinMeshes=[], collected=0;
+let player=null, playerVelocity=new THREE.Vector3(), onGround=true, jumpQueued=false, elapsed=0, paused=false;
+let selectedColor=colors[0], blockType='cube', erase=false, soundOn=true, savedWorlds=[];
+let dragStart=null, dragMoved=false, cameraYaw=.72, cameraPitch=.47, cameraDistance=12;
+const keys={};
+const joystickState={x:0,z:0,active:false};
+let toastTimer;
+function toast(msg){const el=$('#toast');el.textContent=msg;el.classList.add('show');clearTimeout(toastTimer);toastTimer=setTimeout(()=>el.classList.remove('show'),2400)}
+function hex(c){return new THREE.Color(c)}
+function material(color,emissive=0){return new THREE.MeshStandardMaterial({color,roughness:.56,metalness:.08,emissive:color,emissiveIntensity:emissive})}
+function cube(w,h,d,color,em=0){const m=new THREE.Mesh(new THREE.BoxGeometry(w,h,d),material(color,em));m.castShadow=true;m.receiveShadow=true;return m}
+function clearGroup(group){while(group.children.length){const o=group.children[0];group.remove(o);if(o.geometry)o.geometry.dispose();if(o.material){if(Array.isArray(o.material))o.material.forEach(m=>m.dispose());else o.material.dispose()}}}
+function buildPlayer(){
+ if(player){scene.remove(player);player.traverse(o=>{if(o.geometry)o.geometry.dispose();if(o.material)o.material.dispose()})}
+ player=new THREE.Group();
+ const torso=cube(.72,.85,.42,'#57e4ff',.05);torso.position.y=1.05;player.add(torso);
+ const head=cube(.58,.58,.58,'#ffd1a1');head.position.y=1.78;player.add(head);
+ const hair=cube(.6,.17,.6,'#34385c');hair.position.y=2.12;player.add(hair);
+ const eyeMat=new THREE.MeshStandardMaterial({color:'#152039'});
+ for(const x of [-.14,.14]){const e=new THREE.Mesh(new THREE.BoxGeometry(.07,.07,.025),eyeMat);e.position.set(x,1.82,.3);player.add(e)}
+ const armL=cube(.2,.65,.22,'#ffbd75');armL.position.set(-.48,1.06,0);player.add(armL);
+ const armR=cube(.2,.65,.22,'#ffbd75');armR.position.set(.48,1.06,0);player.add(armR);
+ const legL=cube(.25,.52,.28,'#8279ed');legL.position.set(-.2,.35,0);player.add(legL);
+ const legR=cube(.25,.52,.28,'#8279ed');legR.position.set(.2,.35,0);player.add(legR);
+ player.userData.legs=[legL,legR];scene.add(player);
+}
+function addBlock(x,y,z,w,h,d,color,kind='cube',user=true){
+ const mesh=cube(w,h,d,color,kind==='glow'?.7:0);mesh.position.set(x,y,z);mesh.userData={userBlock:user,kind,color,w,h,d,top:y+h/2};worldRoot.add(mesh);solidMeshes.push(mesh);if(user)editBlocks.push(mesh);return mesh;
+}
+function addCoin(x,y,z){
+ const m=cube(.36,.36,.36,'#ffe46b',1.4);m.position.set(x,y,z);m.rotation.set(.35,.6,.25);m.userData={coin:true};worldRoot.add(m);coinMeshes.push(m);
+ const ring=new THREE.Mesh(new THREE.TorusGeometry(.34,.035,6,18),new THREE.MeshBasicMaterial({color:'#ffe46b'}));ring.position.set(x,y,z);ring.userData.coinRing=true;worldRoot.add(ring);coinMeshes.push(ring);
+}
+function addGoal(pos){
+ const g=new THREE.Group();const pillar=cube(.22,2.1,.22,'#57e4ff',.5);pillar.position.set(pos[0],pos[1]-.5,pos[2]);g.add(pillar);
+ const top=cube(1.3,.22,.22,'#9b8cff',.7);top.position.set(pos[0],pos[1]+.45,pos[2]);g.add(top);
+ const orb=new THREE.Mesh(new THREE.SphereGeometry(.25,16,12),new THREE.MeshStandardMaterial({color:'#fff3a3',emissive:'#ffcf55',emissiveIntensity:2}));orb.position.set(pos[0],pos[1]+.9,pos[2]);g.add(orb);g.userData.goal=true;decorationRoot.add(g);
+}
+function loadWorld(id,dataOverride=null,editor=false){
+ currentWorld=id;const def=dataOverride||worlds[id]||worlds.sandbox;currentData=JSON.parse(JSON.stringify(def));
+ clearGroup(worldRoot);clearGroup(decorationRoot);editBlocks=[];solidMeshes=[];coinMeshes=[];
+ // Build ground is a visual grid floor, but it also supports the player.
+ const ground=cube(60,.2,60,'#101b31');ground.position.set(0,-.16,0);ground.receiveShadow=true;worldRoot.add(ground);
+ solidMeshes.push(ground);
+ const blocks=def.blocks||[];
+ blocks.forEach(b=>addBlock(b[0],b[1],b[2],b[3],b[4],b[5],b[6]||'#57e4ff',b[7]||'cube',editor));
+ if(!editor){
+  (def.coins||[]).forEach(c=>addCoin(c[0],c[1],c[2]));
+  if(def.goal)addGoal(def.goal);
+ } else {
+  // A soft beacon marks the spawn point.
+  const spawn=def.spawn||[0,0,4];const beacon=new THREE.Mesh(new THREE.RingGeometry(.45,.6,24),new THREE.MeshBasicMaterial({color:'#57e4ff',side:THREE.DoubleSide,transparent:true,opacity:.8}));beacon.rotation.x=-Math.PI/2;beacon.position.set(spawn[0],.035,spawn[2]);decorationRoot.add(beacon);
+ }
+ buildPlayer();player.position.set(...(def.spawn||[0,0,4]));playerVelocity.set(0,0,0);collected=0;paused=false;$('#coin-count').textContent='0 / '+((def.coins||[]).length);
+ cameraYaw=.72;cameraPitch=.47;cameraDistance=12;updateCamera(1);
+}
+function updateCamera(dt){
+ if(!player)return;
+ const target=new THREE.Vector3(player.position.x,player.position.y+1.1,player.position.z);
+ const off=new THREE.Vector3(Math.sin(cameraYaw)*cameraDistance,Math.sin(cameraPitch)*cameraDistance*.95,Math.cos(cameraYaw)*cameraDistance);
+ camera.position.lerp(target.clone().add(off),Math.min(1,dt*7));camera.lookAt(target);
+}
+function surfaceAt(x,z,feet){
+ let best=0;
+ for(const m of solidMeshes){
+  const p=m.position, ud=m.userData;
+  const w=ud.w||m.geometry.parameters.width||60, d=ud.d||m.geometry.parameters.depth||60;
+  const h=ud.h||m.geometry.parameters.height||.2;
+  const top=ud.top!==undefined?ud.top:p.y+h/2;
+  if(Math.abs(x-p.x)<w/2-.08&&Math.abs(z-p.z)<d/2-.08&&top<=feet+.25&&top>best)best=top;
+ }
+ return best;
+}
+function resetPlayer(){if(!player)return;const sp=currentData.spawn||[0,0,4];player.position.set(sp[0],sp[1],sp[2]);playerVelocity.set(0,0,0);collected=0;$('#coin-count').textContent='0 / '+((currentData.coins||[]).length);paused=false;$('#pause-game').textContent='Ⅱ Pause';}
+function enterPlay(id=currentWorld){
+ mode='play';const def=worlds[id]||worlds.sandbox;loadWorld(id,def,false);$('#play-title').textContent=def.name;$('#play-description').textContent=def.description;$('#play-hud').classList.add('active');$('#touch-controls').classList.add('active');$('#play-panel').style.display='block';setView('play');toast('World loaded. Find the crystals and reach the goal!')}
+function enterEditor(data=null){
+ mode='edit';const base=data||{name:'My New World',description:'My custom block world.',spawn:[0,0,4],blocks:[[0,-.5,0,18,1,18,'#172541']],coins:[],goal:null};
+ const custom={name:$('#world-name').value||base.name||'My New World',description:base.description||'My custom block world.',spawn:base.spawn||[0,0,4],blocks:(base.blocks||[]).map(b=>b.slice()),coins:[],goal:null};
+ $('#world-name').value=custom.name;loadWorld('custom',custom,true);currentData=custom;$('#play-hud').classList.remove('active');$('#touch-controls').classList.remove('active');$('#play-panel').style.display='none';setView('create');toast('Editor ready — tap the grid to place blocks.')}
+function setView(view){
+ activeView=view;$$('.tab').forEach(b=>b.classList.toggle('active',b.dataset.view===view));$$('.view').forEach(v=>v.classList.toggle('active',v.id==='view-'+view));
+ $('#play-hud').classList.toggle('active',view==='play');$('#touch-controls').classList.toggle('active',view==='play');
+ if(view==='discover'){mode='showcase';loadWorld('sky',worlds.sky,false);$('#play-hud').classList.remove('active');$('#touch-controls').classList.remove('active')}
+ if(view==='library')renderLibrary();
+ if(view==='profile'){$('#play-hud').classList.remove('active');$('#touch-controls').classList.remove('active')}
+ if(view==='create'&&mode!=='edit')enterEditor();
+ if(view==='play'&&mode!=='play')enterPlay(currentWorld in worlds?currentWorld:'sky');
+}
+function worldForSave(){return {name:($('#world-name').value.trim()||'My World').slice(0,40),description:'A world built in Retzef Worlds.',spawn:[0,0,4],blocks:editBlocks.map(m=>[m.position.x,m.position.y,m.position.z,m.userData.w,m.userData.h,m.userData.d,m.userData.color,m.userData.kind]),coins:[],goal:null,updatedAt:new Date().toISOString()}}
+function saveWorld(){
+ const data=worldForSave();if(data.blocks.length>250){toast('This prototype supports up to 250 blocks per world.');return}
+ let arr=[];try{arr=JSON.parse(localStorage.getItem('retzef.worlds')||'[]')}catch(_){}
+ const id=currentData&&currentData.id?currentData.id:'world-'+Date.now().toString(36);
+ data.id=id;const ix=arr.findIndex(w=>w.id===id);if(ix>=0)arr[ix]=data;else arr.unshift(data);
+ try{localStorage.setItem('retzef.worlds',JSON.stringify(arr));savedWorlds=arr;currentData=data;toast('World saved on this device!');renderLibrary()}catch(e){toast('Could not save. Device storage may be full.')}
+}
+function loadSaved(id){
+ let arr=[];try{arr=JSON.parse(localStorage.getItem('retzef.worlds')||'[]')}catch(_){}
+ const data=arr.find(w=>w.id===id);if(!data){toast('Saved world not found.');return}
+ currentData={...data,id:data.id};$('#world-name').value=data.name;enterEditor(data);currentData.id=data.id;
+}
+function renderLibrary(){
+ let arr=[];try{arr=JSON.parse(localStorage.getItem('retzef.worlds')||'[]')}catch(_){}
+ savedWorlds=arr;const root=$('#saved-worlds');root.innerHTML='';
+ if(!arr.length){root.innerHTML='<div class="empty-state"><div style="font-size:30px">🧱</div><strong>Your first world is waiting</strong><p>Create a world, place some blocks, and press Save world. It will show up here.</p><button class="primary" id="empty-create">＋ Create a world</button></div>';$('#empty-create').addEventListener('click',()=>enterEditor());return}
+ arr.forEach(w=>{
+  const card=document.createElement('article');card.className='saved-card';
+  const title=document.createElement('h3');title.textContent=w.name||'Untitled world';
+  const desc=document.createElement('p');desc.textContent=(w.blocks||[]).length+' blocks · Saved on this device';
+  const actions=document.createElement('div');actions.className='toolbar-row';
+  const edit=document.createElement('button');edit.textContent='Edit';edit.addEventListener('click',()=>loadSaved(w.id));
+  const play=document.createElement('button');play.textContent='Test play';play.addEventListener('click',()=>{const clone={...w,blocks:(w.blocks||[]).slice(),coins:[],spawn:w.spawn||[0,0,4]};enterPlay('custom');currentData=clone;loadWorld('custom',clone,false);$('#play-title').textContent=clone.name;$('#play-description').textContent='Test your own build. Use the joystick or WASD to explore.'});
+  const del=document.createElement('button');del.textContent='Delete';del.className='danger';del.addEventListener('click',()=>{if(confirm('Delete "'+(w.name||'Untitled world')+'" from this device?')){const next=arr.filter(x=>x.id!==w.id);localStorage.setItem('retzef.worlds',JSON.stringify(next));renderLibrary();toast('World deleted.')}});
+  actions.append(edit,play,del);card.append(title,desc,actions);root.append(card);
+ });
+}
+function createBlockAt(x,y,z){
+ const step=1;const gx=Math.round(x/step)*step,gz=Math.round(z/step)*step,gy=Math.max(.5,Math.round(y-.5)+.5);
+ const size=blockType==='platform'?[2,.35,2]:[1,1,1];
+ addBlock(gx,gy,gz,size[0],size[1],size[2],selectedColor,blockType,true);
+}
+function raycastAt(ev){
+ const rect=canvas.getBoundingClientRect();const pointer=new THREE.Vector2(((ev.clientX-rect.left)/rect.width)*2-1,-((ev.clientY-rect.top)/rect.height)*2+1);const ray=new THREE.Raycaster();ray.setFromCamera(pointer,camera);return ray;
+}
+function editorPointer(ev){
+ if(mode!=='edit'||activeView!=='create'||!dragStart||dragMoved)return;
+ const ray=raycastAt(ev);
+ const hits=ray.intersectObjects(editBlocks,false);
+ if(erase){if(hits.length){const obj=hits[0].object;worldRoot.remove(obj);solidMeshes=solidMeshes.filter(m=>m!==obj);editBlocks=editBlocks.filter(m=>m!==obj);toast('Block removed.')}return}
+ if(hits.length){
+  const hit=hits[0],n=hit.face?hit.face.normal.clone().transformDirection(hit.object.matrixWorld):new THREE.Vector3(0,1,0);
+  const p=hit.object.position;createBlockAt(p.x+n.x,p.y+n.y,p.z+n.z);return;
+ }
+ const g=ray.intersectObject(buildPlane,false);if(g.length){createBlockAt(g[0].point.x,.5,g[0].point.z)}
+}
+canvas.addEventListener('pointerdown',ev=>{dragStart={x:ev.clientX,y:ev.clientY,yaw:cameraYaw,pitch:cameraPitch};dragMoved=false;canvas.setPointerCapture?.(ev.pointerId)});
+canvas.addEventListener('pointermove',ev=>{if(!dragStart)return;const dx=ev.clientX-dragStart.x,dy=ev.clientY-dragStart.y;if(Math.abs(dx)+Math.abs(dy)>7)dragMoved=true;if(dragMoved&&activeView!=='create'){cameraYaw=dragStart.yaw-dx*.006;cameraPitch=Math.max(.18,Math.min(1.05,dragStart.pitch+dy*.004))}else if(dragMoved&&activeView==='create'){cameraYaw=dragStart.yaw-dx*.006;cameraPitch=Math.max(.2,Math.min(1.1,dragStart.pitch+dy*.004))}});
+canvas.addEventListener('pointerup',ev=>{if(dragStart&&!dragMoved)editorPointer(ev);dragStart=null});
+canvas.addEventListener('pointercancel',()=>dragStart=null);
+canvas.addEventListener('wheel',ev=>{cameraDistance=Math.max(6,Math.min(22,cameraDistance+ev.deltaY*.012))},{passive:true});
+window.addEventListener('keydown',e=>{keys[e.code]=true;if(['Space','ArrowUp','ArrowDown','ArrowLeft','ArrowRight'].includes(e.code))e.preventDefault();if(e.code==='Space')jumpQueued=true;if(e.code==='Escape'&&activeView==='play')togglePause()});
+window.addEventListener('keyup',e=>keys[e.code]=false);
+function togglePause(){paused=!paused;$('#pause-game').textContent=paused?'▶ Resume':'Ⅱ Pause';toast(paused?'Paused':'Back to adventure')}
+function doJump(){jumpQueued=true}
+$('#pause-game').addEventListener('click',togglePause);$('#restart-game').addEventListener('click',resetPlayer);$('#jump-button').addEventListener('pointerdown',e=>{e.preventDefault();doJump()});
+const joy=$('#joystick'),stick=$('#stick');
+function joyMove(e){const r=joy.getBoundingClientRect(),cx=r.left+r.width/2,cy=r.top+r.height/2;let dx=e.clientX-cx,dy=e.clientY-cy;const len=Math.hypot(dx,dy),max=35;if(len>max){dx=dx/len*max;dy=dy/len*max}stick.style.transform='translate('+dx+'px,'+dy+'px)';joystickState.x=dx/max;joystickState.z=dy/max}
+joy.addEventListener('pointerdown',e=>{joystickState.active=true;joy.setPointerCapture(e.pointerId);joyMove(e)});
+joy.addEventListener('pointermove',e=>{if(joystickState.active)joyMove(e)});
+function joyEnd(){joystickState.active=false;joystickState.x=0;joystickState.z=0;stick.style.transform='translate(0,0)'}
+joy.addEventListener('pointerup',joyEnd);joy.addEventListener('pointercancel',joyEnd);
+$$('[data-view]').forEach(b=>b.addEventListener('click',()=>setView(b.dataset.view)));
+$('#quick-create').addEventListener('click',()=>enterEditor());
+$('#hero-build').addEventListener('click',()=>enterEditor());
+$('#library-create').addEventListener('click',()=>enterEditor());
+$('#hero-play').addEventListener('click',()=>enterPlay('sky'));
+$$('[data-play-world]').forEach(b=>b.addEventListener('click',()=>enterPlay(b.dataset.playWorld)));
+$('#play-to-build').addEventListener('click',()=>enterEditor());
+$('#save-world').addEventListener('click',saveWorld);
+$('#test-world').addEventListener('click',()=>{const data=worldForSave();data.id=currentData?.id;enterPlay('custom');currentData=data;loadWorld('custom',data,false);$('#play-title').textContent=data.name;$('#play-description').textContent='Test your build. When you are ready, go back to Create to keep editing.'});
+$('#world-name').addEventListener('input',()=>{if(currentData)currentData.name=$('#world-name').value});
+$('#type-cube').addEventListener('click',()=>{blockType='cube';$('#type-cube').classList.add('primary');$('#type-glow').classList.remove('primary');$('#type-platform').classList.remove('primary')});
+$('#type-glow').addEventListener('click',()=>{blockType='glow';$('#type-glow').classList.add('primary');$('#type-cube').classList.remove('primary');$('#type-platform').classList.remove('primary')});
+$('#type-platform').addEventListener('click',()=>{blockType='platform';$('#type-platform').classList.add('primary');$('#type-cube').classList.remove('primary');$('#type-glow').classList.remove('primary')});
+$$('[data-color]').forEach(b=>b.addEventListener('click',()=>{selectedColor=b.dataset.color;$$('[data-color]').forEach(s=>s.classList.toggle('selected',s===b))}));
+$('#erase-mode').addEventListener('click',()=>{erase=!erase;$('#erase-mode').textContent='⌫ Erase: '+(erase?'On':'Off');$('#erase-mode').classList.toggle('danger',erase);toast(erase?'Tap a block to erase it.':'Build mode on.')});
+$('#clear-world').addEventListener('click',()=>{if(confirm('Remove all blocks from this build?')){editBlocks.slice().forEach(m=>{worldRoot.remove(m);solidMeshes=solidMeshes.filter(x=>x!==m)});editBlocks=[];toast('Build cleared.')}});
+$('#sound-toggle').addEventListener('click',()=>{soundOn=!soundOn;$('#sound-toggle').textContent=soundOn?'On':'Off'});
+$('#reset-data').addEventListener('click',()=>{if(confirm('Delete every world saved on this device? This cannot be undone.')){localStorage.removeItem('retzef.worlds');renderLibrary();toast('Local worlds cleared.')}});
+window.addEventListener('resize',()=>{const w=canvas.clientWidth||innerWidth,h=canvas.clientHeight||innerHeight;renderer.setSize(w,h,false);renderer.setPixelRatio(Math.min(window.devicePixelRatio||1,1.7));camera.aspect=w/h;camera.updateProjectionMatrix()});
+
+function updateGame(dt){
+ if(!player||paused||mode!=='play'||activeView!=='play')return;
+ const forward=(keys.KeyW||keys.ArrowUp?1:0)-(keys.KeyS||keys.ArrowDown?1:0)-joystickState.z;
+ const right=(keys.KeyD||keys.ArrowRight?1:0)-(keys.KeyA||keys.ArrowLeft?1:0)+joystickState.x;
+ const len=Math.hypot(forward,right),f=len>1?forward/len:forward,r=len>1?right/len:right;
+ const dir=new THREE.Vector3(r,0,-f).applyAxisAngle(new THREE.Vector3(0,1,0),cameraYaw);
+ const speed=5.2;
+ player.position.x+=dir.x*speed*dt;player.position.z+=dir.z*speed*dt;
+ if(Math.abs(f)+Math.abs(r)>.1){player.rotation.y=Math.atan2(dir.x,dir.z);player.userData.legs.forEach((leg,i)=>leg.rotation.x=Math.sin(elapsed*12+i*Math.PI)*.35)}else player.userData.legs.forEach(leg=>leg.rotation.x=0);
+ const groundY=surfaceAt(player.position.x,player.position.z,player.position.y+.3);
+ if(jumpQueued&&onGround){playerVelocity.y=7.2;onGround=false}jumpQueued=false;
+ playerVelocity.y-=18*dt;player.position.y+=playerVelocity.y*dt;
+ const support=surfaceAt(player.position.x,player.position.z,player.position.y+.25);
+ if(player.position.y<=support){player.position.y=support;playerVelocity.y=0;onGround=true}else onGround=false;
+ if(player.position.y<-8){resetPlayer();toast('Back to the spawn point!')}
+ for(const coin of coinMeshes){if(coin.userData.coinRing){coin.rotation.z+=dt*1.4;continue}coin.rotation.y+=dt*1.8;if(coin.visible&&coin.position.distanceTo(player.position.clone().add(new THREE.Vector3(0,1,0)))<1.1){coin.visible=false;collected++;$('#coin-count').textContent=collected+' / '+((currentData.coins||[]).length);if(soundOn&&navigator.vibrate)navigator.vibrate(20);toast('Crystal collected!')}}
+ const goal=currentData.goal;if(goal&&player.position.distanceTo(new THREE.Vector3(goal[0],goal[1],goal[2]))<1.8){toast(collected>=((currentData.coins||[]).length)?'Level complete! You found every crystal!':'You found the goal! Look for the remaining crystals.');currentData.goal=null}
+}
+function animate(){
+ requestAnimationFrame(animate);const dt=Math.min(clock.getDelta(),.045);elapsed+=dt;
+ if(mode==='play')updateGame(dt);
+ if(player&&mode==='edit')player.visible=false;else if(player)player.visible=true;
+ worldRoot.children.forEach(m=>{if(m.userData&&m.userData.coin)m.rotation.y+=dt});
+ updateCamera(dt);renderer.render(scene,camera);
+}
+const clock=new THREE.Clock();
+try{
+ loadWorld('sky',worlds.sky,false);
+ $('#loading').style.display='none';
+ animate();
+}catch(err){console.error(err);$('#loading').innerHTML='<div><strong>Could not start the 3D scene</strong><p>Please reload the page and check that WebGL is enabled in your browser.</p></div>'}
+</script>
+</body>
+</html>

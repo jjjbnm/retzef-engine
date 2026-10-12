@@ -18,7 +18,7 @@
       <div class="ribbon-tools"><button class="ribbon-tool active" data-ribbon-action="select"><span>⌖</span><small>Select</small></button><button class="ribbon-tool" data-ribbon-action="move"><span>↔</span><small>Move</small></button><button class="ribbon-tool" data-ribbon-action="scale"><span>⤢</span><small>Scale</small></button><button class="ribbon-tool" data-ribbon-action="rotate"><span>↻</span><small>Rotate</small></button><i class="ribbon-divider"></i><button class="ribbon-tool" data-ribbon-action="part"><span>＋</span><small>Part</small></button><button class="ribbon-tool" data-ribbon-action="script"><span>▤</span><small>Script</small></button><button class="ribbon-tool" data-ribbon-action="asset"><span>▣</span><small>Asset</small></button></div>
       <div class="ribbon-status"><span class="online-dot"></span> Online</div>
     </nav>
-    <div class="project-strip"><div><span class="crumb">PROJECTS / RETZEF ENGINE / WORLD_01</span><h1 id="project-title">World 01 <span>·</span> Starter Island</h1></div><div class="project-actions"><button class="script-launch" data-open-scripts>▤ Scripts</button><button class="icon-button" data-project-action="history" aria-label="History">◷</button><button class="icon-button" data-project-action="settings" aria-label="Settings">⚙</button><button class="avatar">R</button></div></div>
+    <div class="project-strip"><div><span class="crumb">PROJECTS / RETZEF ENGINE / WORLD_01</span><h1 id="project-title">World 01 <span>·</span> Starter Island</h1></div><div class="project-actions"><button class="script-launch" data-open-scripts>▤ Scripts</button><button class="icon-button" data-project-action="history" aria-label="History">◷</button><button class="icon-button" data-project-action="settings" aria-label="Settings">⚙</button><a class="avatar" href="/auth.html?next=%2Fstudio.html" aria-label="Account and sign in">R</a></div></div>
     <main class="editor-layout">
       <aside class="panel left-panel">
         <div class="panel-header toolbox-header"><span>TOOLBOX</span><button class="panel-search" aria-label="Search toolbox">⌕</button></div>
@@ -63,5 +63,80 @@ world.on('playerSpawn', onSpawn);</textarea></div><div class="code-status"><span
   <div class="model-drawer" id="model-drawer" hidden><div class="drawer-card"><div class="drawer-head"><div><span class="eyebrow">AI MODEL LIBRARY / LIVE</span><h2>Choose your project brain</h2><p>Only models found in the live Manus catalog are shown as available.</p></div><button class="drawer-close" data-close-models>×</button></div><div class="model-filters"><button class="filter active" data-filter="all">All</button><button class="filter" data-filter="OpenAI">OpenAI</button><button class="filter" data-filter="Anthropic">Claude</button><button class="filter" data-filter="Google">Gemini</button></div><div class="model-list" id="model-list"></div><div class="drawer-foot"><span id="catalog-status">Loaded from Manus catalog</span><span>models.json · verified</span></div></div></div>
   <div class="studio-toast" id="studio-toast" role="status" aria-live="polite"></div>
   <script src="/studio.js?v=8" defer></script>
+<style>
+  .retzef-template-overlay{position:fixed;inset:0;z-index:9999;display:flex;align-items:center;justify-content:center;padding:22px;background:rgba(4,7,13,.86);backdrop-filter:blur(12px)}
+  .retzef-template-dialog{width:min(1080px,100%);max-height:min(90vh,900px);overflow:auto;background:#101722;border:1px solid #2c394b;border-radius:24px;box-shadow:0 30px 100px #0009;color:#f5f7fb;padding:clamp(20px,4vw,38px);font-family:inherit}
+  .rt-head{display:flex;justify-content:space-between;gap:18px;align-items:flex-start;margin-bottom:24px}.rt-eyebrow{font-size:11px;letter-spacing:2px;color:#91a5ff;font-weight:800}.rt-head h2{font-size:clamp(27px,4vw,42px);margin:8px 0}.rt-head p{color:#9eacbf;line-height:1.55;margin:0}.rt-close{border:1px solid #354154;background:#182231;color:#eaf0fa;border-radius:12px;padding:10px 14px;cursor:pointer;font:inherit;white-space:nowrap}
+  .rt-tabs{display:flex;gap:9px;flex-wrap:wrap;margin:20px 0}.rt-tab{background:#172131;border:1px solid #2e3b50;color:#b7c4d7;border-radius:999px;padding:10px 17px;cursor:pointer;font:inherit}.rt-tab.active{background:#29386c;color:#fff;border-color:#7989ff}
+  .rt-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:15px}.rt-card{padding:0;overflow:hidden;text-align:left;border:1px solid #2a374a;background:#151f2d;border-radius:17px;color:#f5f7fb;cursor:pointer;transition:transform .18s,border-color .18s;min-width:0}.rt-card:hover,.rt-card:focus-visible{transform:translateY(-3px);border-color:#8794ff;outline:none}.rt-preview{height:132px;display:flex;align-items:center;justify-content:center;font-size:44px;position:relative;overflow:hidden}.rt-preview:after{content:'';position:absolute;inset:0;background:linear-gradient(135deg,#ffffff10,transparent 65%)}.rt-preview.game{background:linear-gradient(135deg,#174c55,#37a88a)}.rt-preview.obby{background:linear-gradient(135deg,#4b267e,#b15ce6)}.rt-preview.tycoon{background:linear-gradient(135deg,#5a3b18,#d99c45)}.rt-preview.web{background:linear-gradient(135deg,#193d83,#617cf1)}.rt-preview.portfolio{background:linear-gradient(135deg,#34394a,#8a93a8)}.rt-preview.store{background:linear-gradient(135deg,#792f51,#ed7e83)}.rt-preview.app{background:linear-gradient(135deg,#0f625e,#35bda7)}.rt-preview.chat{background:linear-gradient(135deg,#25446b,#5ba8e8)}.rt-preview.dashboard{background:linear-gradient(135deg,#4d397b,#a17bf4)}.rt-card-body{padding:16px}.rt-card-body strong{display:block;font-size:17px;margin-bottom:7px}.rt-card-body span{display:block;color:#a9b5c7;font-size:13px;line-height:1.5;min-height:39px}.rt-card-foot{display:flex;justify-content:space-between;gap:8px;align-items:center;margin-top:14px;font-size:12px;color:#a9baff}.rt-start{font-weight:800}.rt-bottom{display:flex;justify-content:space-between;gap:14px;align-items:center;margin-top:24px;padding-top:18px;border-top:1px solid #263244;color:#8f9db0;font-size:12px}.rt-bottom button{background:transparent;border:0;color:#c7d2e3;text-decoration:underline;cursor:pointer;font:inherit}.rt-hidden{display:none!important}
+  @media(max-width:760px){.rt-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.rt-preview{height:100px}.rt-head{align-items:flex-start}.rt-head h2{font-size:27px}}
+  @media(max-width:470px){.rt-grid{grid-template-columns:1fr}.rt-card{display:grid;grid-template-columns:94px 1fr}.rt-preview{height:100%;min-height:120px}.rt-card-body span{min-height:0}.rt-bottom{align-items:flex-start;flex-direction:column}}
+</style>
+<div class="retzef-template-overlay" id="retzef-template-overlay" role="dialog" aria-modal="true" aria-labelledby="rt-title">
+  <section class="retzef-template-dialog">
+    <div class="rt-head"><div><div class="rt-eyebrow">RETZEF ENGINE STUDIO</div><h2 id="rt-title">Start with a template</h2><p>Choose a starting point for your next project. You can customize it in Studio.</p></div><button class="rt-close" type="button" data-rt-close>Skip for now ×</button></div>
+    <div class="rt-tabs" role="tablist" aria-label="Template categories"><button class="rt-tab active" data-rt-filter="all">All templates</button><button class="rt-tab" data-rt-filter="game">Games</button><button class="rt-tab" data-rt-filter="web">Websites</button><button class="rt-tab" data-rt-filter="app">Apps</button></div>
+    <div class="rt-grid" id="rt-template-grid">
+      <button class="rt-card" data-rt-kind="game" data-rt-name="Starter Island" data-rt-prompt="Build a starter island with a spawn point, platforms, trees, and a clear path."><div class="rt-preview game">🏝️</div><div class="rt-card-body"><strong>Starter Island</strong><span>A simple 3D world with a spawn point and nature props.</span><div class="rt-card-foot"><span>Game · Beginner</span><span class="rt-start">Use template ↗</span></div></div></button>
+      <button class="rt-card" data-rt-kind="game" data-rt-name="Obby Course" data-rt-prompt="Create a colorful obstacle course with checkpoints, moving platforms, and a finish area."><div class="rt-preview obby">🟪</div><div class="rt-card-body"><strong>Obby Course</strong><span>Jump platforms, checkpoints, and a finish zone.</span><div class="rt-card-foot"><span>Game · Platformer</span><span class="rt-start">Use template ↗</span></div></div></button>
+      <button class="rt-card" data-rt-kind="game" data-rt-name="Tycoon Starter" data-rt-prompt="Plan a simple tycoon map with a base, upgrade pads, a currency counter, and clear build zones."><div class="rt-preview tycoon">🏭</div><div class="rt-card-body"><strong>Tycoon Starter</strong><span>A base layout with upgrade zones and a progression plan.</span><div class="rt-card-foot"><span>Game · Simulator</span><span class="rt-start">Use template ↗</span></div></div></button>
+      <button class="rt-card" data-rt-kind="web" data-rt-name="Landing Page" data-rt-prompt="Create a responsive landing page with a hero section, feature cards, and a clear call to action."><div class="rt-preview web">🌐</div><div class="rt-card-body"><strong>Landing Page</strong><span>A clean homepage for a product, service, or idea.</span><div class="rt-card-foot"><span>Website · Responsive</span><span class="rt-start">Use template ↗</span></div></div></button>
+      <button class="rt-card" data-rt-kind="web" data-rt-name="Portfolio Website" data-rt-prompt="Create a personal portfolio with an introduction, project gallery, skills, and contact section."><div class="rt-preview portfolio">🎨</div><div class="rt-card-body"><strong>Portfolio Website</strong><span>Showcase projects, skills, and creative work.</span><div class="rt-card-foot"><span>Website · Personal</span><span class="rt-start">Use template ↗</span></div></div></button>
+      <button class="rt-card" data-rt-kind="web" data-rt-name="Storefront" data-rt-prompt="Design a storefront layout with product cards, categories, search, and a shopping basket UI."><div class="rt-preview store">🛍️</div><div class="rt-card-body"><strong>Storefront</strong><span>A product catalog layout with categories and product cards.</span><div class="rt-card-foot"><span>Website · Shop UI</span><span class="rt-start">Use template ↗</span></div></div></button>
+      <button class="rt-card" data-rt-kind="app" data-rt-name="Task Manager" data-rt-prompt="Design a task manager app with a sidebar, task list, status filters, and a new-task form."><div class="rt-preview app">✅</div><div class="rt-card-body"><strong>Task Manager</strong><span>Organize tasks with status, priority, and filters.</span><div class="rt-card-foot"><span>App · Productivity</span><span class="rt-start">Use template ↗</span></div></div></button>
+      <button class="rt-card" data-rt-kind="app" data-rt-name="Chat App" data-rt-prompt="Design a chat app interface with a conversation list, message panel, and message composer."><div class="rt-preview chat">💬</div><div class="rt-card-body"><strong>Chat App</strong><span>A messaging layout with chats and a conversation panel.</span><div class="rt-card-foot"><span>App · Messaging</span><span class="rt-start">Use template ↗</span></div></div></button>
+      <button class="rt-card" data-rt-kind="app" data-rt-name="Analytics Dashboard" data-rt-prompt="Design an analytics dashboard with metric cards, a chart area, filters, and a recent activity list."><div class="rt-preview dashboard">📊</div><div class="rt-card-body"><strong>Analytics Dashboard</strong><span>Metric cards, chart space, filters, and activity.</span><div class="rt-card-foot"><span>App · Dashboard</span><span class="rt-start">Use template ↗</span></div></div></button>
+    </div>
+    <div class="rt-bottom"><span>No subscription or payment required.</span><button type="button" data-rt-close>Open the Studio without a template</button></div>
+  </section>
+</div>
+<script>
+(() => {
+  const overlay = document.getElementById('retzef-template-overlay');
+  if (!overlay) return;
+  const close = () => { overlay.classList.add('rt-hidden'); document.body.style.overflow = ''; };
+  const open = () => { overlay.classList.remove('rt-hidden'); document.body.style.overflow = 'hidden'; };
+  const toast = (message) => { const node = document.getElementById('studio-toast'); if (node) { node.textContent = message; node.classList.add('show'); setTimeout(() => node.classList.remove('show'), 2800); } };
+  document.body.style.overflow = 'hidden';
+  overlay.querySelectorAll('[data-rt-close]').forEach(button => button.addEventListener('click', close));
+  overlay.querySelectorAll('[data-rt-filter]').forEach(button => button.addEventListener('click', () => {
+    const filter = button.dataset.rtFilter;
+    overlay.querySelectorAll('[data-rt-filter]').forEach(tab => tab.classList.toggle('active', tab === button));
+    overlay.querySelectorAll('[data-rt-kind]').forEach(card => { card.classList.toggle('rt-hidden', filter !== 'all' && card.dataset.rtKind !== filter); });
+  }));
+  document.addEventListener('click', event => {
+    const launcher = event.target.closest('[data-template]');
+    if (launcher) { event.preventDefault(); event.stopImmediatePropagation(); open(); }
+  }, true);
+  overlay.querySelectorAll('[data-rt-kind]').forEach(card => card.addEventListener('click', () => {
+    const kind = card.dataset.rtKind, name = card.dataset.rtName, prompt = card.dataset.rtPrompt;
+    const mode = kind === 'game' ? 'game' : kind === 'web' ? 'web' : 'app';
+    document.querySelectorAll('[data-mode]').forEach(tab => tab.classList.toggle('active', tab.dataset.mode === mode));
+    const title = document.getElementById('project-title');
+    if (title) title.innerHTML = `${name} <span>·</span> Template`;
+    const sceneName = document.getElementById('scene-name');
+    if (sceneName) sceneName.textContent = name;
+    const activeScene = document.querySelector('[data-scene].active');
+    if (activeScene) { activeScene.dataset.scene = name; activeScene.innerHTML = `<span class="scene-icon">◇</span><span id="scene-name">${name}</span>`; }
+    const promptBox = document.getElementById('ai-prompt');
+    if (promptBox) promptBox.value = prompt;
+    const brief = { template: name, kind, mode, prompt, selectedAt: new Date().toISOString() };
+    try { localStorage.setItem('retzef.studio.template', JSON.stringify(brief)); localStorage.setItem('retzef.lastProjectBrief', JSON.stringify({ name, type: mode, idea: prompt, source: 'template' })); } catch (_) {}
+    close();
+    toast(`Template selected: ${name}. You can customize it in Studio.`);
+  }));
+  if (new URLSearchParams(location.search).get('templates') === '1') open();
+})();
+</script>
+
+
+<style>
+#retzef-worlds-launcher{position:fixed;right:18px;bottom:18px;z-index:8000;display:flex;align-items:center;gap:9px;background:linear-gradient(120deg,#57e4ff,#9b8cff);color:#08111f;text-decoration:none;font:800 13px/1.2 system-ui,sans-serif;padding:13px 17px;border-radius:999px;box-shadow:0 8px 30px #0007;border:1px solid #ffffff70}
+#retzef-worlds-launcher:hover{filter:brightness(1.08);transform:translateY(-1px)}
+@media(max-width:600px){#retzef-worlds-launcher{right:12px;bottom:12px;padding:12px 14px;font-size:12px}}
+</style>
+<a id="retzef-worlds-launcher" href="/worlds" aria-label="Open Retzef Worlds game"><span>▦</span> Open Retzef Worlds <span>↗</span></a>
+
+
 </body>
 </html>
