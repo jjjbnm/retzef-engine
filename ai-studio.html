@@ -1,0 +1,54 @@
+<!doctype html>
+<html lang="en" dir="ltr">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#0b101a"><meta name="description" content="Create, configure, and test your own AI assistants in Retzef Engine.">
+<link rel="icon" href="/icons/retzef-engine-logo-192.png"><link rel="stylesheet" href="/ai-studio.css">
+<title>Retzef AI Studio</title>
+</head>
+<body>
+<div class="ai-shell">
+<aside class="ai-sidebar">
+<a class="ai-brand" href="/"><img src="/icons/retzef-engine-logo-192.png" alt=""><span><b>retzef engine</b><small>AI WORKSPACE</small></span></a>
+<div class="ai-label">WORKSPACE</div>
+<a class="ai-nav" href="/">⌂ Home</a><a class="ai-nav" href="/studio.html">▧ Studio</a><a class="ai-nav active" href="/ai-studio.html">✦ AI Studio</a><a class="ai-nav" href="/settings.html">⚙ Settings</a>
+<div class="ai-sidebar-foot"><span class="pulse"></span><span><b>AI Builder</b><small>Assistant configuration workspace</small></span></div>
+</aside>
+<main class="ai-main">
+<header class="ai-top"><div><div class="crumb">RETZEF ENGINE / AI WORKSPACE</div><h1>AI Studio <span class="new-tag">NEW</span></h1></div><a class="back-link" href="/">← Back to Engine</a></header>
+<section class="ai-hero"><div><p class="eyebrow">BUILD YOUR OWN ASSISTANT</p><h2>Give your ideas<br><em>an intelligent voice.</em></h2><p>Create an assistant profile, shape its behavior, add reference knowledge, and test the setup in one place.</p><button class="primary" id="new-ai">＋ Create AI assistant</button></div><div class="hero-orb"><div class="orb-core">✦</div><span class="orb-ring r1"></span><span class="orb-ring r2"></span><span class="orb-dot d1"></span><span class="orb-dot d2"></span></div></section>
+<nav class="tabs" aria-label="AI Studio sections"><button class="tab active" data-tab="builder">✦ Builder</button><button class="tab" data-tab="marketplace">▦ Marketplace <span class="tab-count" id="market-count">0</span></button><button class="tab" data-tab="playground">◉ Playground</button></nav>
+<section class="view active" id="view-builder">
+<div class="section-title"><div><p class="eyebrow">YOUR WORKSPACE</p><h2>Create an assistant</h2><p>Configure how it should behave. Your drafts are saved on this device.</p></div><span class="saved-status" id="save-status">Not saved yet</span></div>
+<div class="builder-grid">
+<form class="panel form-panel" id="ai-form">
+<div class="panel-head"><span class="step">01</span><div><h3>Identity</h3><p>Give your assistant a name and purpose.</p></div></div>
+<label>Assistant name<input id="ai-name" maxlength="50" placeholder="e.g. Study Buddy" required></label>
+<label>Short description<input id="ai-description" maxlength="140" placeholder="What should this assistant help with?"></label>
+<div class="two-col"><label>Assistant type<select id="ai-type"><option>General assistant</option><option>Learning & study</option><option>Programming</option><option>Creative writing</option><option>Game helper</option><option>Customer support</option><option>Research assistant</option></select></label><label>Language<select id="ai-language"><option>Hebrew</option><option>English</option><option>Arabic</option><option>Spanish</option><option>Multilingual</option></select></label></div>
+<div class="panel-head separated"><span class="step">02</span><div><h3>Personality & instructions</h3><p>Describe the assistant's tone, rules, and tasks.</p></div></div>
+<label>Personality<textarea id="ai-personality" rows="3" placeholder="Friendly, clear, patient, curious..."></textarea></label>
+<label>System instructions<textarea id="ai-instructions" rows="5" placeholder="You are an assistant that helps users with..."></textarea></label>
+<div class="panel-head separated"><span class="step">03</span><div><h3>Model & capabilities</h3><p>Choose a model connection and optional features.</p></div></div>
+<label>Model connection<select id="ai-model"><option value="not-connected">No model connected — configuration only</option><option value="manus-lmm">Manus LMM API — requires secure server setup</option><option value="custom-api">Custom model API — requires secure server setup</option><option value="original-model">Original model — requires a trained model endpoint</option></select></label>
+<div class="checks"><label class="check"><input type="checkbox" id="ai-memory"> <span><b>Memory</b><small>Allow the assistant to use saved conversation context when supported.</small></span></label><label class="check"><input type="checkbox" id="ai-web"> <span><b>Web search</b><small>Enable only after a search provider is connected.</small></span></label><label class="check"><input type="checkbox" id="ai-images"> <span><b>Image generation</b><small>Enable only after an image model is connected.</small></span></label></div>
+<div class="panel-head separated"><span class="step">04</span><div><h3>Knowledge & sharing</h3><p>Add text notes and choose who can see this assistant.</p></div></div>
+<label>Knowledge files<input type="file" id="knowledge-file" accept=".txt,.md,.csv,.json,.pdf" multiple><small class="hint">Text-based files can be added to this local draft. PDF extraction and server storage need backend support.</small></label>
+<div id="knowledge-list" class="knowledge-list"></div>
+<label>Visibility<select id="ai-visibility"><option value="private">Private — only on this device</option><option value="public">Public — add to this device's demo marketplace</option></select></label>
+<div class="form-actions"><button class="primary" type="submit">Save assistant</button><button class="secondary" type="button" id="export-ai">Export JSON</button></div>
+</form>
+<aside class="panel preview-panel"><div class="panel-head"><span class="step">LIVE</span><div><h3>Assistant preview</h3><p>See your configuration at a glance.</p></div></div><div class="preview-avatar">✦</div><h2 id="preview-name">Your new AI</h2><p id="preview-description" class="preview-desc">Your assistant description will appear here.</p><div class="preview-meta"><span id="preview-type">General assistant</span><span id="preview-language">Hebrew</span></div><div class="preview-box"><b>Personality</b><p id="preview-personality">Your assistant's personality will appear here.</p><b>Instructions</b><p id="preview-instructions">Add instructions to define what your assistant should do.</p></div><div class="notice"><b>Model connection required</b><p>Saving an assistant stores its configuration. Real AI replies require a connected model and secure backend endpoint. API keys must never be placed in browser code.</p></div><button class="secondary full" id="test-ai" type="button">Open in Playground →</button></aside>
+</div>
+</section>
+<section class="view" id="view-marketplace">
+<div class="section-title"><div><p class="eyebrow">COMMUNITY IDEAS</p><h2>AI Marketplace</h2><p>Browse assistants marked public in this browser's local demo library.</p></div><button class="secondary" id="market-create">＋ Create assistant</button></div>
+<div class="notice"><b>Local demo marketplace</b><p>These entries are stored only on this device. A shared public marketplace needs a database, user accounts, moderation, and publishing backend.</p></div>
+<div id="market-list" class="market-grid"><div class="empty-market"><span>✦</span><b>No public assistants yet</b><p>Create an assistant and set its visibility to Public to add it here.</p></div></div>
+</section>
+<section class="view" id="view-playground">
+<div class="section-title"><div><p class="eyebrow">TEST YOUR CONFIGURATION</p><h2>AI Playground</h2><p>Review the assistant setup and test the chat interface.</p></div><select id="playground-select" class="select-small"><option value="">Choose an assistant</option></select></div>
+<div class="playground-grid"><div class="panel chat-panel"><div class="chat-head"><div class="preview-avatar small">✦</div><div><b id="chat-title">Assistant preview</b><small id="chat-state">Configuration preview · model not connected</small></div></div><div class="chat-messages" id="chat-messages"><div class="chat-bubble bot">Hi! Select an assistant to preview its configuration. Connect a model to enable real AI responses.</div></div><form class="chat-input" id="chat-form"><input id="chat-message" placeholder="Write a test message..." autocomplete="off"><button type="submit" aria-label="Send message">↑</button></form></div><aside class="panel test-info"><h3>Test environment</h3><p>This playground currently checks your saved assistant settings and interface. It does not send messages to an AI model.</p><div class="info-row"><span>Model</span><b id="test-model">Not connected</b></div><div class="info-row"><span>Knowledge items</span><b id="test-knowledge">0</b></div><div class="info-row"><span>Memory</span><b id="test-memory">Off</b></div><div class="notice"><b>Next step</b><p>Connect a model through a server-side API route and store its key in protected environment variables.</p></div></aside></div>
+</section>
+<footer class="ai-footer"><span>Retzef Engine · AI Studio</span><span>Assistant configurations are stored locally in this prototype.</span></footer>
+</main></div><script src="/ai-studio.js" defer></script></body></html>

@@ -44,3 +44,24 @@
   });
   if ('serviceWorker' in navigator) window.addEventListener('load', () => navigator.serviceWorker.register('/sw.js').catch(() => {}));
 })();
+// Retzef AI Studio entry — additive navigation enhancement.
+(() => {
+  const sidebar = document.querySelector('.sidebar');
+  if (sidebar && !sidebar.querySelector('a[href="/ai-studio.html"]')) {
+    const settings = sidebar.querySelector('a[href="/settings.html"]');
+    const link = document.createElement('a');
+    link.className = 'side-link';
+    link.href = '/ai-studio.html';
+    link.innerHTML = '<span>✦</span> AI Studio <span class="side-arrow">↗</span>';
+    if (settings) sidebar.insertBefore(link, settings); else sidebar.appendChild(link);
+  }
+  const grid = document.querySelector('.create-grid');
+  if (grid && !grid.querySelector('[data-ai-studio-card]')) {
+    const card = document.createElement('a');
+    card.className = 'create-card ai-card';
+    card.href = '/ai-studio.html';
+    card.dataset.aiStudioCard = 'true';
+    card.innerHTML = '<span class="card-icon">✦</span><span class="card-kicker">04 / INTELLIGENCE</span><h3>An AI assistant</h3><p>Design an assistant, define its personality, add knowledge, and test its setup.</p><span class="card-cta">Open AI Studio <b>↗</b></span><div class="card-art ai-art"><i></i><i></i><i></i></div>';
+    grid.appendChild(card);
+  }
+})();
