@@ -65,3 +65,24 @@
     grid.appendChild(card);
   }
 })();
+// Retzef AI Builder entry — additive navigation and home card.
+(() => {
+  const sidebar = document.querySelector('.sidebar');
+  if (sidebar && !sidebar.querySelector('a[href="/ai-builder.html"]')) {
+    const settings = sidebar.querySelector('a[href="/settings.html"]');
+    const link = document.createElement('a');
+    link.className = 'side-link';
+    link.href = '/ai-builder.html';
+    link.innerHTML = '<span>✧</span> AI Builder <span class="side-arrow">↗</span>';
+    if (settings) sidebar.insertBefore(link, settings); else sidebar.appendChild(link);
+  }
+  const grid = document.querySelector('.create-grid');
+  if (grid && !grid.querySelector('[data-ai-builder-card]')) {
+    const card = document.createElement('a');
+    card.className = 'create-card ai-card';
+    card.href = '/ai-builder.html';
+    card.dataset.aiBuilderCard = 'true';
+    card.innerHTML = '<span class="card-icon">✧</span><span class="card-kicker">05 / AI CREATION</span><h3>Build an AI from an idea</h3><p>Describe what you want in plain language and generate an editable AI blueprint.</p><span class="card-cta">Open AI Builder <b>↗</b></span><div class="card-art ai-art"><i></i><i></i><i></i></div>';
+    grid.appendChild(card);
+  }
+})();
