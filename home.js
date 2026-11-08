@@ -6,29 +6,33 @@
   if (nameNode) nameNode.textContent = name;
   if (avatarNode) avatarNode.textContent = avatar;
   const recent = document.querySelector('#recent-projects');
+  const sidebar = document.querySelector('.sidebar');
+  if (sidebar && !sidebar.querySelector('a[href="/projects.html"]')) {
+    const settingsLink = sidebar.querySelector('a[href="/settings.html"]');
+    const projectsLink = document.createElement('a'); projectsLink.className = 'side-link'; projectsLink.href = '/projects.html';
+    projectsLink.innerHTML = '<span>▣</span> My Projects <span class="side-arrow">↗</span>';
+    if (settingsLink) sidebar.insertBefore(projectsLink, settingsLink); else sidebar.appendChild(projectsLink);
+  }
+  const renderRecent = (projects, cloud = false) => {
+    if (!recent || !Array.isArray(projects) || !projects.length) return;
+    recent.innerHTML = '';
+    projects.slice(0, 4).forEach((project) => {
+      const link = document.createElement('a'); link.className = 'recent-item';
+      link.href = cloud && project.id ? '/studio.html?project=' + encodeURIComponent(project.id) : '/studio.html';
+      const icon = document.createElement('span'); icon.className = 'recent-icon';
+      const projectType = project.project_type || project.type;
+      icon.textContent = projectType === 'website' || projectType === 'Website' ? '⌘' : projectType === 'app' || projectType === 'App' ? '▦' : '◇';
+      const copy = document.createElement('span'); const title = document.createElement('strong'); title.textContent = project.name || 'Untitled project';
+      const meta = document.createElement('small'); meta.textContent = (projectType || 'Project') + (cloud ? ' · Cloud saved' : ' · This device');
+      copy.append(title, meta); const arrow = document.createElement('b'); arrow.textContent = '↗'; link.append(icon, copy, arrow); recent.appendChild(link);
+    });
+  };
+  if (window.RetzefCloud?.ready) {
+    window.RetzefCloud.getUser().then(async (user) => { if (user) { const cloudProjects = await window.RetzefCloud.listProjects(); if (cloudProjects.length) renderRecent(cloudProjects, true); } }).catch(() => {});
+  }
   try {
     const projects = JSON.parse(localStorage.getItem('retzef.recentProjects') || '[]');
-    if (Array.isArray(projects) && projects.length) {
-      recent.innerHTML = '';
-      projects.slice(0, 4).forEach((project) => {
-        const link = document.createElement('a');
-        link.className = 'recent-item';
-        link.href = '/studio.html';
-        const icon = document.createElement('span');
-        icon.className = 'recent-icon';
-        icon.textContent = project.type === 'Website' ? '⌘' : project.type === 'App' ? '▦' : '◇';
-        const copy = document.createElement('span');
-        const title = document.createElement('strong');
-        title.textContent = project.name || 'Untitled project';
-        const meta = document.createElement('small');
-        meta.textContent = (project.type || 'Project') + ' · Open in Studio';
-        copy.append(title, meta);
-        const arrow = document.createElement('b');
-        arrow.textContent = '↗';
-        link.append(icon, copy, arrow);
-        recent.appendChild(link);
-      });
-    }
+    if (Array.isArray(projects) && projects.length) renderRecent(projects, false);
   } catch (_) {}
   document.querySelectorAll('.create-card').forEach((card) => {
     card.addEventListener('click', (event) => {

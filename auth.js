@@ -1,20 +1,46 @@
 (() => {
-  const views = { signIn: document.querySelector('#sign-in-view'), create: document.querySelector('#create-view'), email: document.querySelector('#email-form'), password: document.querySelector('#password-form'), otp: document.querySelector('#otp-form'), consent: document.querySelector('#consent-view') };
-  const title = document.querySelector('#auth-title');
-  const subtitle = document.querySelector('#auth-subtitle');
-  const message = document.querySelector('#auth-message');
-  let mode = 'signIn';
-  const allViews = Object.values(views);
-  const setMessage = (text) => { message.textContent = text; };
-  const show = (name) => { allViews.forEach((view) => { view.hidden = true; }); views[name].hidden = false; setMessage(''); };
-  const showHome = (nextMode = mode) => { mode = nextMode; title.innerHTML = mode === 'create' ? 'Create your<br><em>next chapter.</em>' : 'Sign in to keep<br><em>your momentum.</em>'; subtitle.textContent = mode === 'create' ? 'Create an account to keep your projects and progress together.' : 'Choose how you want to access Retzef Engine.'; show(mode === 'create' ? 'create' : 'signIn'); };
-  const previewNotice = (provider) => { setMessage(`${provider} sign-in is not connected in this preview. Configure the provider and server-side callback before enabling it.`); };
-  document.querySelectorAll('[data-show]').forEach((button) => button.addEventListener('click', () => showHome(button.dataset.show)));
-  document.querySelectorAll('[data-provider]').forEach((button) => button.addEventListener('click', () => previewNotice(button.dataset.provider)));
-  document.querySelectorAll('[data-method]').forEach((button) => button.addEventListener('click', () => { show(button.dataset.method); if (button.hasAttribute('data-create-email')) mode = 'create'; }));
-  document.querySelectorAll('[data-back]').forEach((button) => button.addEventListener('click', () => { if (mode === 'create') showHome('create'); else showHome('signIn'); }));
-  document.querySelector('#email-form').addEventListener('submit', (event) => { event.preventDefault(); const input = document.querySelector('#email'); if (!input.checkValidity()) { input.reportValidity(); return; } document.querySelector('#otp-email').textContent = input.value; show('otp'); });
-  document.querySelector('#password-form').addEventListener('submit', (event) => { event.preventDefault(); setMessage('Password sign-in is not connected in this preview. No credentials were submitted.'); });
-  document.querySelector('#otp-form').addEventListener('submit', (event) => { event.preventDefault(); setMessage('Email delivery is not connected in this preview. No verification code was sent.'); });
-  document.querySelector('[data-consent]').addEventListener('click', () => setMessage('OAuth is not active yet. The authorization server, PKCE validation and registered redirect URI must be configured first.'));
+  const $ = (id) => document.getElementById(id);
+  const params = new URLSearchParams(location.search);
+  const next = window.RetzefCloud?.safeNext ? window.RetzefCloud.safeNext(params.get('next')) : '/projects.html';
+  let mode = 'signin';
+  const setMessage = (text, error = false) => { $('message').textContent = text; $('message').classList.toggle('error', error); };
+  const setMode = (value) => {
+    mode = value;
+    $('signin-tab').classList.toggle('active', mode === 'signin');
+    $('signup-tab').classList.toggle('active', mode === 'signup');
+    $('title').textContent = mode === 'signup' ? 'Create your account.' : 'Welcome back.';
+    $('subtitle').textContent = mode === 'signup' ? 'Create an account to keep your projects saved in the cloud.' : 'Sign in to access your projects from any device.';
+    $('submit').textContent = mode === 'signup' ? 'Create account' : 'Sign in';
+    $('password').autocomplete = mode === 'signup' ? 'new-password' : 'current-password';
+    setMessage('');
+  };
+  $('signin-tab').addEventListener('click', () => setMode('signin'));
+  $('signup-tab').addEventListener('click', () => setMode('signup'));
+  (async () => {
+    if (!window.RetzefCloud?.ready) return setMessage('Cloud connection could not load. Refresh and try again.', true);
+    const user = await window.RetzefCloud.getUser();
+    if (user) { location.replace(next); return; }
+    $('auth-form').addEventListener('submit', async (event) => {
+      event.preventDefault();
+      const email = $('email').value.trim();
+      const password = $('password').value;
+      const button = $('submit');
+      button.disabled = true;
+      setMessage(mode === 'signup' ? 'Creating your account…' : 'Signing in…');
+      try {
+        const result = mode === 'signup'
+          ? await window.RetzefCloud.signUp(email, password, next)
+          : await window.RetzefCloud.signIn(email, password);
+        if (result.error) throw result.error;
+        if (mode === 'signup' && !result.data.session) {
+          setMode('signin');
+          setMessage('Account created. Check your email and confirm the address, then return here to sign in.');
+        } else {
+          location.replace(next);
+        }
+      } catch (error) {
+        setMessage(error.message || 'Authentication failed. Please try again.', true);
+      } finally { button.disabled = false; }
+    });
+  })();
 })();

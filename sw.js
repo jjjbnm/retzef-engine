@@ -1,5 +1,5 @@
-const CACHE_NAME = 'retzef-engine-v14';
-const APP_SHELL = ['/', '/index.html', '/home.css', '/home.js', '/styles.css', '/app.js', '/studio.html', '/studio.css?v=8', '/studio.js?v=8', '/ai-studio.html', '/ai-studio.css', '/ai-studio.js', '/ai-builder.html', '/ai-builder.css', '/ai-builder.js', '/model-catalog.json', '/manifest.webmanifest', '/icons/retzef-engine-logo-192.png', '/icons/retzef-engine-logo-512.png', '/assets/retzef-engine-logo-en.png'];
+const CACHE_NAME = 'retzef-engine-v15';
+const APP_SHELL = ['/', '/index.html', '/home.css', '/home.js', '/styles.css', '/app.js', '/studio.html', '/studio.css?v=8', '/studio.js?v=9', '/ai-studio.html', '/ai-studio.css', '/ai-studio.js', '/ai-builder.html', '/ai-builder.css', '/ai-builder.js?v=2', '/model-catalog.json', '/manifest.webmanifest', '/icons/retzef-engine-logo-192.png', '/icons/retzef-engine-logo-512.png', '/assets/retzef-engine-logo-en.png', '/auth.html', '/auth.js', '/retzef-cloud.js', '/projects.html', '/projects.js', '/new-project.html', '/new-project.js'];
 self.addEventListener('install', event => event.waitUntil(caches.open(CACHE_NAME).then(cache => cache.addAll(APP_SHELL)).then(() => self.skipWaiting())));
 self.addEventListener('activate', event => event.waitUntil(caches.keys().then(keys => Promise.all(keys.filter(key => key !== CACHE_NAME).map(key => caches.delete(key)))).then(() => self.clients.claim())));
 self.addEventListener('fetch', event => {

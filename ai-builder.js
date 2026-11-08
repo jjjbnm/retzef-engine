@@ -138,21 +138,31 @@
       }
     });
 
-    byId('save').addEventListener('click', () => {
+    byId('save').addEventListener('click', async () => {
       try {
         if (!draft) return setStatus('Create a blueprint first.', true);
         const item = currentDraft();
         if (!item.name) return setStatus('Please enter an AI name.', true);
+        if (!window.RetzefCloud?.ready) return setStatus('Cloud storage is unavailable. Refresh and try again.', true);
+        const user = await window.RetzefCloud.requireUser();
+        if (!user) return;
+        setStatus('Saving assistant to Retzef Cloud…');
+        const saved = await window.RetzefCloud.saveProject({
+          id: item.cloudProjectId, name: item.name, project_type: 'ai',
+          description: item.description || item.sourceIdea || '',
+          files: { 'assistant.json': JSON.stringify(item, null, 2) },
+          metadata: { kind: 'ai-assistant', blueprint: item }
+        });
+        item.cloudProjectId = saved.id;
         const list = readSaved();
         const index = list.findIndex((entry) => entry.id === item.id);
-        if (index >= 0) list[index] = item;
-        else list.unshift(item);
+        if (index >= 0) list[index] = item; else list.unshift(item);
         localStorage.setItem(STORAGE_KEY, JSON.stringify(list));
         draft = item;
-        setStatus('Saved on this device. Open AI Studio to continue editing.');
+        setStatus('Saved to Retzef Cloud. You can reopen it from My Projects.');
       } catch (error) {
-        console.error('Retzef AI Builder save error:', error);
-        setStatus('Could not save. Check your device storage and try again.', true);
+        console.error('Retzef AI Builder cloud save error:', error);
+        setStatus(error.message || 'Could not save to the cloud. Please try again.', true);
       }
     });
 
@@ -178,6 +188,24 @@
       setStatus('Ready for a new AI idea.');
       idea.focus();
     });
+    const projectId = new URLSearchParams(location.search).get('project');
+    if (projectId && window.RetzefCloud?.ready) {
+      (async () => {
+        try {
+          const user = await window.RetzefCloud.requireUser();
+          if (!user) return;
+          const project = await window.RetzefCloud.getProject(projectId);
+          const blueprint = project.metadata?.blueprint;
+          if (!blueprint) throw new Error('This project does not contain an AI blueprint.');
+          draft = { ...blueprint, cloudProjectId: project.id };
+          idea.value = blueprint.sourceIdea || project.description || '';
+          byId('count').textContent = String(idea.value.length);
+          fill(draft);
+          setStatus('Assistant loaded from Retzef Cloud. Save changes to sync them.');
+          document.title = project.name + ' — Retzef AI Builder';
+        } catch (error) { setStatus(error.message || 'Could not load this assistant.', true); }
+      })();
+    }
   }
 
   if (document.readyState === 'loading') {

@@ -62,7 +62,9 @@ world.on('playerSpawn', onSpawn);</textarea></div><div class="code-status"><span
   </div>
   <div class="model-drawer" id="model-drawer" hidden><div class="drawer-card"><div class="drawer-head"><div><span class="eyebrow">AI MODEL LIBRARY / LIVE</span><h2>Choose your project brain</h2><p>Only models found in the live Manus catalog are shown as available.</p></div><button class="drawer-close" data-close-models>×</button></div><div class="model-filters"><button class="filter active" data-filter="all">All</button><button class="filter" data-filter="OpenAI">OpenAI</button><button class="filter" data-filter="Anthropic">Claude</button><button class="filter" data-filter="Google">Gemini</button></div><div class="model-list" id="model-list"></div><div class="drawer-foot"><span id="catalog-status">Loaded from Manus catalog</span><span>models.json · verified</span></div></div></div>
   <div class="studio-toast" id="studio-toast" role="status" aria-live="polite"></div>
-  <script src="/studio.js?v=8" defer></script>
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2" defer></script>
+  <script src="/retzef-cloud.js" defer></script>
+  <script src="/studio.js?v=9" defer></script>
 <style>
   .retzef-template-overlay{position:fixed;inset:0;z-index:9999;display:flex;align-items:center;justify-content:center;padding:22px;background:rgba(4,7,13,.86);backdrop-filter:blur(12px)}
   .retzef-template-dialog{width:min(1080px,100%);max-height:min(90vh,900px);overflow:auto;background:#101722;border:1px solid #2c394b;border-radius:24px;box-shadow:0 30px 100px #0009;color:#f5f7fb;padding:clamp(20px,4vw,38px);font-family:inherit}

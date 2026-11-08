@@ -96,9 +96,9 @@
   const openScriptWorkspace = () => { scriptWorkspace.hidden = false; updateLineNumbers(); codeEditor.focus(); };
   document.querySelectorAll('[data-open-scripts]').forEach((item) => item.addEventListener('click', openScriptWorkspace));
   document.querySelector('[data-close-scripts]').addEventListener('click', () => { scriptWorkspace.hidden = true; });
-  languageSelect.addEventListener('change', () => { codeEditor.value = templates[languageSelect.value] || `// ${languageSelect.options[languageSelect.selectedIndex].text} script\n\n// Start building your Retzef world here`; updateScriptMeta(); showToast(`${languageSelect.options[languageSelect.selectedIndex].text} loaded into the editor.`); });
-  scriptType.addEventListener('change', () => { document.querySelector('#script-type-label').textContent = scriptType.value; updateScriptMeta(); showToast(`${scriptType.value} selected.`); });
-  codeEditor.addEventListener('input', () => { enforceCodeLimit(false); updateLineNumbers(); });
+  languageSelect.addEventListener('change', () => { codeEditor.value = templates[languageSelect.value] || `// ${languageSelect.options[languageSelect.selectedIndex].text} script\n\n// Start building your Retzef world here`; updateScriptMeta(); scheduleCloudSave(); showToast(`${languageSelect.options[languageSelect.selectedIndex].text} loaded into the editor.`); });
+  scriptType.addEventListener('change', () => { document.querySelector('#script-type-label').textContent = scriptType.value; updateScriptMeta(); scheduleCloudSave(); showToast(`${scriptType.value} selected.`); });
+  codeEditor.addEventListener('input', () => { enforceCodeLimit(false); updateLineNumbers(); scheduleCloudSave(); });
   codeEditor.addEventListener('paste', (event) => {
     const pasted = event.clipboardData?.getData('text') || '';
     const start = codeEditor.selectionStart; const end = codeEditor.selectionEnd;
@@ -111,11 +111,58 @@
     }
   });
   document.querySelector('[data-script-run]').addEventListener('click', () => { updateLineNumbers(); consoleOutput.textContent = `Run prepared · ${languageSelect.options[languageSelect.selectedIndex].text} · no errors`; showToast('Script ready to run in retzef engine Runtime.'); });
-  document.querySelector('[data-script-save]').addEventListener('click', () => { consoleOutput.textContent = 'Saved locally · MainScript'; showToast('Script saved locally.'); });
+  document.querySelector('[data-script-save]').addEventListener('click', async () => { if (cloudProject) { try { await saveCloudProject(); consoleOutput.textContent = 'Saved to Retzef Cloud · MainScript'; showToast('Project saved to your cloud account.'); } catch (error) { consoleOutput.textContent = 'Cloud save failed: ' + error.message; showToast('Cloud save failed. Check your connection.'); } } else { consoleOutput.textContent = 'No cloud project selected'; showToast('Open a project from My Projects to enable cloud saving.'); } });
   document.querySelector('[data-new-script]').addEventListener('click', () => showToast('New script added to Explorer.'));
   document.querySelector('[data-script-ai]').addEventListener('click', () => showToast('Script AI is ready to explain or improve the selected code.'));
   document.addEventListener('keydown', (event) => { if ((event.metaKey || event.ctrlKey) && event.key.toLowerCase() === 's' && !scriptWorkspace.hidden) { event.preventDefault(); document.querySelector('[data-script-save]').click(); } });
+
+  const cloudProjectId = new URLSearchParams(location.search).get('project');
+  let cloudProject = null;
+  let cloudSaveTimer = null;
+  const currentCloudFile = () => (codeBreadcrumb.textContent.split('/').pop() || 'MainScript.js').trim();
+  const saveCloudProject = async () => {
+    if (!cloudProject || !window.RetzefCloud?.ready) return;
+    const files = { ...(cloudProject.files || {}), [currentCloudFile()]: codeEditor.value };
+    cloudProject = await window.RetzefCloud.saveProject({
+      id: cloudProject.id, name: cloudProject.name, project_type: cloudProject.project_type,
+      description: cloudProject.description, files,
+      metadata: { ...(cloudProject.metadata || {}), activeFile: currentCloudFile(), editorLanguage: languageSelect.value, scriptType: scriptType.value }
+    });
+  };
+  const scheduleCloudSave = () => {
+    if (!cloudProject) return;
+    clearTimeout(cloudSaveTimer);
+    cloudSaveTimer = setTimeout(() => saveCloudProject().then(() => {
+      const status = document.querySelector('#selection-status');
+      if (status) status.textContent = 'Saved to cloud · ' + currentCloudFile();
+    }).catch((error) => showToast('Cloud auto-save failed: ' + error.message)), 900);
+  };
+  const loadCloudProject = async () => {
+    if (!cloudProjectId || !window.RetzefCloud?.ready) return;
+    const user = await window.RetzefCloud.getUser();
+    if (!user) { location.replace('/auth.html?next=' + encodeURIComponent(location.pathname + location.search)); return; }
+    try {
+      cloudProject = await window.RetzefCloud.getProject(cloudProjectId);
+      const title = document.querySelector('#project-title');
+      if (title) title.textContent = cloudProject.name;
+      document.title = cloudProject.name + ' — Retzef Studio';
+      const savedMeta = cloudProject.metadata || {};
+      if (savedMeta.editorLanguage && [...languageSelect.options].some((option) => option.value === savedMeta.editorLanguage)) languageSelect.value = savedMeta.editorLanguage;
+      if (savedMeta.scriptType && [...scriptType.options].some((option) => option.value === savedMeta.scriptType)) scriptType.value = savedMeta.scriptType;
+      updateScriptMeta();
+      const activeFile = savedMeta.activeFile || currentCloudFile();
+      if (cloudProject.files && cloudProject.files[activeFile]) {
+        codeEditor.value = cloudProject.files[activeFile];
+        updateLineNumbers();
+      }
+      const status = document.querySelector('#selection-status');
+      if (status) status.textContent = 'Cloud project loaded · ' + cloudProject.name;
+      showToast('Project loaded from Retzef Cloud.');
+    } catch (error) { showToast('Could not load cloud project: ' + error.message); }
+  };
+
   updateLineNumbers();
+  loadCloudProject();
   if (location.hash === '#scripts' || new URLSearchParams(location.search).get('scripts') === '1') openScriptWorkspace();
   if ('serviceWorker' in navigator) window.addEventListener('load',()=>navigator.serviceWorker.register('/sw.js').catch(()=>{}));
 })();
