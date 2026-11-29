@@ -1,50 +1,85 @@
 <!doctype html>
 <html lang="en" dir="ltr">
 <head>
-  <meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
-  <meta name="theme-color" content="#080b12"><meta name="description" content="Connect Retzef Engine to ChatGPT, Claude, Gemini, Manus and Retzef AI with MCP.">
-  <link rel="icon" href="/icons/retzef-engine-logo-192.png"><link rel="stylesheet" href="/plugins.css">
-  <title>Plugins — Retzef Engine</title>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#f3f4ef">
+<meta name="description" content="Connect Retzef Engine to your AI tools with MCP.">
+<title>Plugins — Retzef Engine</title>
+<link rel="icon" href="/icons/retzef-engine-logo-192.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/plugins.css">
 </head>
 <body>
-<div class="layout">
-  <aside class="sidebar">
-    <a class="brand" href="/"><img src="/icons/retzef-engine-logo-192.png" alt=""><span><strong>retzef engine</strong><small>BUILD WEBSITES & APPS</small></span></a>
-    <div class="nav-label">WORKSPACE</div>
-    <a class="nav-link" href="/"><span>⌂</span> Home</a>
-    <a class="nav-link" href="/studio.html"><span>▧</span> Studio</a>
-    <a class="nav-link active" href="/plugins.html"><span>⌘</span> Plugins</a>
-    <a class="nav-link" href="/settings.html"><span>⚙</span> Settings</a>
-    <div class="sidebar-foot"><span class="status-dot"></span><div><b>Retzef Engine MCP</b><small>Remote server connection</small></div></div>
+<div class="app-shell">
+  <aside class="rail">
+    <a class="brand" href="/" aria-label="Retzef Engine home"><img src="/icons/retzef-engine-logo-192.png" alt=""><span>retzef<span class="brand-light">engine</span><small>BUILD WORKSPACE</small></span></a>
+    <div class="rail-label">WORKSPACE</div>
+    <nav class="rail-nav" aria-label="Main navigation">
+      <a href="/"><span class="nav-ico">⌂</span> Overview</a>
+      <a href="/studio.html"><span class="nav-ico">▣</span> Studio</a>
+      <a class="selected" href="/plugins.html"><span class="nav-ico">⌘</span> Plugins <i>NEW</i></a>
+      <a href="/settings.html"><span class="nav-ico">⚙</span> Settings</a>
+    </nav>
+    <div class="rail-bottom"><span class="online-dot"></span><div><b>Engine status</b><small>Workspace ready</small></div></div>
   </aside>
+
   <main class="main">
-    <header class="topbar"><div class="crumb">WORKSPACE <span>/</span> PLUGINS</div><a class="back" href="/studio.html">← Back to Studio</a></header>
-    <section class="intro">
-      <div class="eyebrow"><span></span> DEVELOPER CONNECTIONS</div>
-      <h1>Connect Retzef Engine<br><em>to your own AI.</em></h1>
-      <p>Bring your Retzef Engine workspace into the AI tools you already use. Connect once with MCP, then ask your AI to work with your projects.</p>
-    </section>
-    <section class="connect-card">
-      <div class="connect-top"><div><div class="section-kicker">REMOTE MCP SERVER</div><h2>Retzef Engine MCP</h2><p>Use this endpoint when adding a custom MCP server.</p></div><span class="server-pill"><i></i> HTTPS endpoint</span></div>
-      <label class="field-label" for="mcp-url">SERVER URL</label>
-      <div class="url-row"><code id="mcp-url">https://retzef-creator-mcp.vercel.app/mcp</code><button class="copy-icon" data-copy="url" aria-label="Copy MCP URL">⧉</button></div>
-      <div class="actions"><button class="button primary" data-copy="mcp">Copy MCP</button><button class="button secondary" data-copy="command">Copy command</button></div>
-      <div class="security-note"><span>!</span><p><b>Security note</b> This MCP endpoint currently has no sign-in. Its server documentation says connected clients can create and modify project files. Only connect it after reviewing the tools, and avoid using it with private or sensitive projects until access controls are added.</p></div>
-    </section>
-    <section class="guides-section">
-      <div class="section-head"><div><div class="section-kicker">QUICK START</div><h2>Choose your AI</h2></div><p>Open a short setup guide for the platform you want to connect.</p></div>
-      <div class="guide-grid">
-        <article class="guide-card"><div class="guide-icon chatgpt">✳</div><div class="guide-meta">OPENAI</div><h3>ChatGPT</h3><p>Add Retzef Engine as a custom MCP server from ChatGPT's Plugins area.</p><button data-guide="chatgpt">See tutorial for ChatGPT <span>↗</span></button></article>
-        <article class="guide-card"><div class="guide-icon claude">✳</div><div class="guide-meta">ANTHROPIC</div><h3>Claude</h3><p>Connect a remote MCP server through Claude's custom connectors.</p><button data-guide="claude">See tutorial for Claude <span>↗</span></button></article>
-        <article class="guide-card"><div class="guide-icon gemini">✦</div><div class="guide-meta">GOOGLE</div><h3>Gemini</h3><p>Use Gemini CLI to add the Retzef Engine HTTP MCP endpoint.</p><button data-guide="gemini">See tutorial for Gemini <span>↗</span></button></article>
-        <article class="guide-card"><div class="guide-icon manus">M</div><div class="guide-meta">MANUS</div><h3>Manus</h3><p>Add a custom remote MCP server from the Connectors page.</p><button data-guide="manus">See tutorial for Manus <span>↗</span></button></article>
-        <article class="guide-card"><div class="guide-icon retzef">R</div><div class="guide-meta">RETZEF</div><h3>Retzef AI</h3><p>Use the MCP connection inside your Retzef AI workspace.</p><button data-guide="retzef">See tutorial for Retzef AI <span>↗</span></button></article>
+    <header class="topbar">
+      <div class="breadcrumb">WORKSPACE <span>/</span> PLUGINS</div>
+      <a class="top-link" href="/studio.html">Open Studio <span>↗</span></a>
+    </header>
+
+    <section class="hero">
+      <div class="hero-copy">
+        <div class="eyebrow"><span class="eyebrow-dot"></span> MODEL CONTEXT PROTOCOL</div>
+        <h1>Your workspace.<br><em>Your AI.</em></h1>
+        <p>Connect Retzef Engine to the AI tools you already use. One endpoint gives your assistant a way to work with your web projects.</p>
+        <div class="hero-actions">
+          <button class="btn btn-dark" data-action="connect">Connect your AI <span>↗</span></button>
+          <button class="btn btn-outline" data-action="copy-config">Copy MCP config</button>
+        </div>
+        <div class="hero-foot"><span class="online-dot"></span> Remote MCP endpoint <span class="foot-sep">·</span> HTTPS</div>
+      </div>
+      <div class="hero-art" aria-hidden="true">
+        <div class="orbit orbit-one"></div><div class="orbit orbit-two"></div>
+        <div class="core"><div class="core-mark">R<span>↗</span></div><small>RETZEF ENGINE</small></div>
+        <div class="float-chip chip-ai">✳ <b>AI</b> CLIENT</div>
+        <div class="float-chip chip-mcp"><span></span> MCP CONNECTED</div>
+        <div class="float-chip chip-web">⌘ <b>WEB</b> PROJECTS</div>
       </div>
     </section>
-    <footer>RETZEF ENGINE <span>·</span> PLUGINS <span>·</span> MCP CONNECTIONS</footer>
+
+    <section class="endpoint-panel">
+      <div class="endpoint-heading"><div><span class="section-tag">01 / SERVER</span><h2>Connection endpoint</h2></div><span class="secure-tag"><span></span> HTTPS endpoint</span></div>
+      <p class="muted">Use this address when adding a custom remote MCP server.</p>
+      <div class="endpoint-row"><code id="endpoint">https://retzef-creator-mcp.vercel.app/mcp</code><button class="icon-button" data-action="copy-url" aria-label="Copy endpoint" title="Copy endpoint">⧉</button></div>
+      <div class="endpoint-actions"><button class="btn btn-green" data-action="copy-config">Copy MCP config <span>⧉</span></button><button class="btn btn-soft" data-action="copy-command">Copy terminal command <span>⌘</span></button><button class="text-button" data-action="open-endpoint">Open endpoint ↗</button></div>
+      <div class="warning"><span class="warning-icon">!</span><p><b>Security notice</b><br>This server currently has no sign-in layer. Its connected tools may create or change project files. Only connect it after reviewing permissions, and avoid private or sensitive projects until access controls are added.</p></div>
+    </section>
+
+    <section class="clients-section" id="clients">
+      <div class="section-heading"><div><span class="section-tag">02 / COMPATIBLE CLIENTS</span><h2>Choose your AI</h2></div><p>Open a guide for the tool you want to connect.</p></div>
+      <div class="client-grid">
+        <article class="client-card featured"><div class="client-top"><div class="client-icon chatgpt">✳</div><span class="client-type">OPENAI</span></div><h3>ChatGPT</h3><p>Connect a custom MCP server from ChatGPT settings on the web.</p><button class="client-action" data-guide="chatgpt">View setup guide <span>↗</span></button></article>
+        <article class="client-card"><div class="client-top"><div class="client-icon claude">✳</div><span class="client-type">ANTHROPIC</span></div><h3>Claude</h3><p>Add Retzef Engine as a remote MCP connector.</p><button class="client-action" data-guide="claude">View setup guide <span>↗</span></button></article>
+        <article class="client-card"><div class="client-top"><div class="client-icon gemini">✦</div><span class="client-type">GOOGLE</span></div><h3>Gemini CLI</h3><p>Register the HTTP MCP server in Gemini CLI.</p><button class="client-action" data-guide="gemini">View setup guide <span>↗</span></button></article>
+        <article class="client-card"><div class="client-top"><div class="client-icon manus">M</div><span class="client-type">MANUS</span></div><h3>Manus</h3><p>Connect the endpoint through your Manus connectors.</p><button class="client-action" data-guide="manus">View setup guide <span>↗</span></button></article>
+        <article class="client-card"><div class="client-top"><div class="client-icon retzef">R</div><span class="client-type">RETZEF</span></div><h3>Retzef AI</h3><p>Use the same MCP endpoint inside your Retzef AI workspace.</p><button class="client-action" data-guide="retzef">View setup guide <span>↗</span></button></article>
+      </div>
+    </section>
+
+    <footer class="page-footer"><span>RETZEF ENGINE <b>×</b> PLUGINS</span><span>BUILD THE WEB YOUR WAY.</span></footer>
   </main>
 </div>
-<dialog id="guide-dialog" class="guide-dialog"><div class="dialog-head"><div><div class="section-kicker" id="guide-kicker">CONNECTION GUIDE</div><h2 id="guide-title">Connect your AI</h2></div><button class="close" data-close aria-label="Close">×</button></div><div id="guide-content" class="guide-content"></div><div class="dialog-foot"><a id="guide-link" href="#" target="_blank" rel="noopener">Open official documentation ↗</a><button class="button secondary" data-close>Close</button></div></dialog>
+
+<dialog class="modal" id="guide-modal" aria-labelledby="modal-title">
+  <div class="modal-head"><div><span class="section-tag" id="modal-kicker">CONNECTION GUIDE</span><h2 id="modal-title">Connect your AI</h2></div><button class="modal-close" data-action="close-modal" aria-label="Close">×</button></div>
+  <div class="modal-body" id="modal-body"></div>
+  <div class="modal-footer"><a id="modal-doc-link" class="doc-link" href="#" target="_blank" rel="noopener">Open official documentation ↗</a><button class="btn btn-dark" data-action="close-modal">Done</button></div>
+</dialog>
 <div class="toast" id="toast" role="status" aria-live="polite"></div>
 <script src="/plugins.js" defer></script>
 </body>
